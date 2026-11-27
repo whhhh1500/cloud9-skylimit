@@ -1,5 +1,5 @@
 import argparse, json
-from .planner import plan_series, greedy_baseline, series_reach, ROLES
+from .planner import plan_series, greedy_baseline, evaluate_plan, ROLES
 
 
 def main():
@@ -12,18 +12,19 @@ def main():
     a = ap.parse_args()
     d = json.load(open(a.pools))
     burned = {x.strip() for x in a.burned.split(",") if x.strip()}
-    res = plan_series(d["pools"], a.best_of, a.p_win, d.get("threats"), burned, a.next_game)
+    syn = d.get("synergies")
+    res = plan_series(d["pools"], a.best_of, a.p_win, d.get("threats"), burned, a.next_game, synergies=syn)
     print(f"P(game played): {res['reach']}")
     for g, picks in res["plan"].items():
         print(f"Game {g}: " + ", ".join(f"{r}={picks[r][0]}({picks[r][1]})" for r in ROLES if r in picks))
+    if res.get("synergies"):
+        print("Synergy hits:", ", ".join(f"G{h['game']} {h['pair']} +{h['bonus']}" for h in res["synergies"]))
     print("Expected series value:", res["expected_value"])
     if a.next_game != 1 or burned:
         return
     gb = greedy_baseline(d["pools"], a.best_of, d.get("threats"))
-    reach = series_reach(a.best_of, a.p_win)
-    th = d.get("threats") or {}
-    gv = sum(reach[g - 1] * (1 - th.get(c, 0)) ** g * v for g, p in gb.items() for _, (c, v) in p.items())
-    print("Greedy 'best pick now' value under the same model:", round(gv, 3))
+    gv = evaluate_plan(gb, d["pools"], a.best_of, a.p_win, d.get("threats"), synergies=syn)
+    print("Greedy 'best pick now' value under the same model:", gv)
 
 
 if __name__ == "__main__":

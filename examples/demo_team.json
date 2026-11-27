@@ -1,5 +1,5 @@
 {
-  "_note": "Fictional demo data (not GRID). Values = coach comfort x meta, 0-10.",
+  "_note": "Fictional demo data (not GRID). Values = coach comfort x meta, 0-10. Synergy bonuses are additive when the pair is played in the same game.",
   "pools": {
     "top": {"Aatrox": 9, "Rumble": 8, "Gnar": 7, "Ksante": 7, "Renekton": 6, "Jax": 5, "Sion": 5},
     "jungle": {"Vi": 9, "Xin Zhao": 8, "Sejuani": 7, "Maokai": 7, "Wukong": 6, "Lee Sin": 6},
@@ -7,5 +7,23 @@
     "bot": {"Kalista": 9, "Varus": 8, "Ezreal": 7, "Xayah": 7, "Jinx": 6, "Ashe": 6},
     "support": {"Rell": 9, "Rakan": 8, "Nautilus": 7, "Braum": 6, "Alistar": 6, "Leona": 5}
   },
-  "threats": {"Azir": 0.5, "Kalista": 0.6, "Vi": 0.3, "Rumble": 0.4, "Rell": 0.3}
+  "threats": {"Azir": 0.5, "Kalista": 0.6, "Vi": 0.3, "Rumble": 0.4, "Rell": 0.3},
+  "synergies": {
+    "mid+jungle": {
+      "Azir+Xin Zhao": 3,
+      "Orianna+Sejuani": 2.5,
+      "Taliyah+Sejuani": 2.5,
+      "Sylas+Vi": 2,
+      "Ahri+Wukong": 2,
+      "Galio+Maokai": 1.5
+    },
+    "bot+support": {
+      "Kalista+Rakan": 3,
+      "Xayah+Rakan": 3,
+      "Varus+Rell": 2,
+      "Jinx+Nautilus": 2,
+      "Ashe+Braum": 2,
+      "Ezreal+Rakan": 1.5
+    }
+  }
 }

@@ -20,8 +20,17 @@ def _instances(n=40, seed=7):
         used = rng.sample(names, rng.randint(0, 10))
         need = bo // 2 + 1
         a = rng.randint(0, min(need - 1, start - 1)); b = min(start - 1 - a, need - 1)
+        syn = {}
+        if rng.random() < 0.5:
+            mids, jngs = list(pools["mid"]), list(pools["jungle"])
+            bots, sups = list(pools["bot"]), list(pools["support"])
+            mj, bd = {}, {}
+            for _i in range(3):
+                mj[mids[rng.randrange(len(mids))] + "+" + jngs[rng.randrange(len(jngs))]] = rng.randint(1, 3)
+                bd[bots[rng.randrange(len(bots))] + "+" + sups[rng.randrange(len(sups))]] = rng.randint(1, 3)
+            syn = {"mid+jungle": mj, "bot+support": bd}
         out.append(dict(pools=pools, threats=threats, bestOf=bo, pWin=round(rng.uniform(0.3, 0.7), 2),
-                        used=used, startGame=start, score=[a, b]))
+                        used=used, startGame=start, score=[a, b], synergies=syn))
     return out
 
 
@@ -36,8 +45,8 @@ def test_js_matches_python():
     js_vals = json.loads(res.stdout)
     for c, jv in zip(cases, js_vals):
         pv = plan_series(c["pools"], c["bestOf"], c["pWin"], c["threats"], set(c["used"]),
-                         c["startGame"], tuple(c["score"]))["expected_value"]
-        assert abs(pv - jv) < 1e-2, (pv, jv)
+                         c["startGame"], tuple(c["score"]), c.get("synergies"))["expected_value"]
+        assert abs(pv - jv) < 1e-2, (pv, jv, c.get("synergies"))
 
 
 if __name__ == "__main__":

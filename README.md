@@ -30,6 +30,9 @@ Evidence that this is a real, current pain for pro staffs:
 - Computes the probability each game is actually played (Bo3/Bo5, from the current score).
 - Solves the whole series at once as an assignment problem (game × role slots → champions,
   each champion used at most once) with an exact linear-assignment solver (scipy `linear_sum_assignment`) — an exact optimum, not a heuristic.
+- Mid–jungle and bot–support **synergy pairs**: a coach-set bonus if both champions are played
+  in the same game. The bonus is inside the objective (exact enumeration of the pair
+  assignments, typically 6P5² ≈ 5×10⁵), not a post-pass.
 - Re-plans after every game with both teams' burned champions removed.
 - Compares against the "best pick now" greedy policy that single-draft recommenders follow.
 
@@ -39,22 +42,25 @@ python -m fearless_ledger.cli examples/demo_team.json
 python -m fearless_ledger.cli examples/demo_team.json --next-game 3 --burned "Aatrox,Vi,Orianna,Varus,Rell,Azir"
 ```
 
-On the bundled fictional demo the planner's expected series value is 144.7 vs. 135.1 for greedy
+On the bundled fictional demo, without synergies, the planner's expected series value is 144.7 vs. 135.1 for greedy
 under the same model: it holds contested picks (Azir, Kalista) instead of losing them, and
 spreads comfort picks across the games that are likely to be played.
+With the demo synergy table (e.g. Sylas+Vi, Xayah+Rakan), the plan is **157.8 vs. greedy 138.3**:
+it will sit a slightly weaker comfort pick to unlock a combo, and it still refuses high-threat Azir/Kalista.
 
 ## Web UI (no install)
 
 `web/` is a dependency-free single page: `cd web && python3 -m http.server` and open
 http://localhost:8000 (or just open `web/index.html`). It runs the same exact optimiser in the
-browser (Hungarian algorithm in `web/planner.js`, checked against the Python/scipy solver on 40
-random series in `tests/test_web_parity.py`).
+browser (Hungarian algorithm plus pair enumeration in `web/planner.js`, checked against the
+Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 
 - Series plan table: every remaining game × role, with the probability each game is played.
 - Click any champion to mark it burned; set the score and the plan re-solves for the rest of the series.
 - Pool burn-down per role: burned / planned / spare picks.
-- Planned value vs. "best pick now" greedy, live.
-- Edit pools and threats as JSON; export the current plan as Markdown for the staff.
+- Planned value vs. "best pick now" greedy, live, including synergy bonuses.
+- Synergy pairs shown on the plan and editable in the JSON.
+- Edit pools, threats and synergies as JSON; export the current plan as Markdown for the staff.
 
 ![Web UI after game 1](docs/web_ui.png)
 
@@ -64,12 +70,12 @@ random series in `tests/test_web_parity.py`).
 |---|---|---|
 | Last year's Cloud9 winners (Cloud9 Draft Assistant, Synapse, DraftOracle…) | recommend the best pick/ban *within one draft* | plans the *whole series*: which picks to spend in which game |
 | Fearless draft lobby simulators (e.g. drafter-style pick/ban boards) | enforce the rule, no planning | optimises allocation and re-plans after each game |
-| Team spreadsheets | manual tier lists walked top-down | exact optimiser + series-reach weighting + opponent denial |
+| Team spreadsheets | manual tier lists walked top-down | exact optimiser + series-reach weighting + opponent denial + synergy pairs |
 
 ## Roadmap
 
 2. GRID data: estimate comfort from player match history and threats from opponent pick/ban rates.
-3. Synergy pairs (mid–jungle, bot duo) as bundle slots; side/first-pick awareness.
+3. Side / first-pick awareness; tighter synergy when GRID gives real pair rates.
 4. Export a one-page pre-series plan for the coaching staff.
 
 ## JetBrains tools
