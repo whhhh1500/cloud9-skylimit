@@ -1,2 +1,3 @@
 """Fearless Ledger: series-level champion budget planner for Fearless Draft."""
 from .planner import plan_series, replan_after_game, evaluate_plan, greedy_baseline
+from .grid_estimates import estimate

@@ -33,20 +33,33 @@ Evidence that this is a real, current pain for pro staffs:
 - Mid–jungle and bot–support **synergy pairs**: a coach-set bonus if both champions are played
   in the same game. The bonus is inside the objective (exact enumeration of the pair
   assignments, typically 6P5² ≈ 5×10⁵), not a post-pass.
+- **Side / first-pick awareness**: each remaining game can be blue (first pick) or red
+  (counter-pick). On blue only the ban half of an opponent threat applies, because you can
+  first-pick a contested champion after bans; on red the full threat (ban + opponent first
+  pick) applies. Optional first-pick and counter-pick bonuses are added on the matching side.
 - Re-plans after every game with both teams' burned champions removed.
 - Compares against the "best pick now" greedy policy that single-draft recommenders follow.
 
 ```bash
 pip install -r requirements.txt
 python -m fearless_ledger.cli examples/demo_team.json
+python -m fearless_ledger.cli examples/demo_team.json --sides alternate
 python -m fearless_ledger.cli examples/demo_team.json --next-game 3 --burned "Aatrox,Vi,Orianna,Varus,Rell,Azir"
+# Optional: estimate pools / threats / synergies from a GRID-like history dump
+python -m fearless_ledger.estimate examples/grid_history.json --team Demo --out examples/estimated_team.json
+# Live GRID pull (Cloud9 x JetBrains Open Access) once GRID_API_KEY is set:
+# python -m fearless_ledger.estimate --from-grid "Cloud9" --out examples/estimated_team.json
 ```
 
-On the bundled fictional demo, without synergies, the planner's expected series value is 144.7 vs. 135.1 for greedy
+On the bundled fictional demo, without synergies or sides, the planner's expected series value is 144.7 vs. 135.1 for greedy
 under the same model: it holds contested picks (Azir, Kalista) instead of losing them, and
 spreads comfort picks across the games that are likely to be played.
 With the demo synergy table (e.g. Sylas+Vi, Xayah+Rakan), the plan is **157.8 vs. greedy 138.3**:
 it will sit a slightly weaker comfort pick to unlock a combo, and it still refuses high-threat Azir/Kalista.
+With alternating sides (G1 blue) and the demo first-pick / counter-pick table, the plan is
+**166.8 vs. greedy 148.5**. Azir (threat 50%) is now spent on blue game 1 with Xin Zhao, where
+only the ban half of the threat applies and a first-pick bonus is added; Jax and Ezreal are held
+for red (counter-pick) games. High-threat Kalista is still refused.
 
 ## Web UI (no install)
 
@@ -60,7 +73,8 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 - Pool burn-down per role: burned / planned / spare picks.
 - Planned value vs. "best pick now" greedy, live, including synergy bonuses.
 - Synergy pairs shown on the plan and editable in the JSON.
-- Edit pools, threats and synergies as JSON; export the current plan as Markdown for the staff.
+- Side of each game (Blue / Red), with first-pick and counter-pick bonuses, also editable in the JSON.
+- Edit pools, threats, synergies, sides and side prefs as JSON; export the current plan as Markdown for the staff.
 
 ![Web UI after game 1](docs/web_ui.png)
 
@@ -70,12 +84,12 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 |---|---|---|
 | Last year's Cloud9 winners (Cloud9 Draft Assistant, Synapse, DraftOracle…) | recommend the best pick/ban *within one draft* | plans the *whole series*: which picks to spend in which game |
 | Fearless draft lobby simulators (e.g. drafter-style pick/ban boards) | enforce the rule, no planning | optimises allocation and re-plans after each game |
-| Team spreadsheets | manual tier lists walked top-down | exact optimiser + series-reach weighting + opponent denial + synergy pairs |
+| Team spreadsheets | manual tier lists walked top-down | exact optimiser + series-reach weighting + opponent denial + synergy pairs + side / first-pick |
 
 ## Roadmap
 
-2. GRID data: estimate comfort from player match history and threats from opponent pick/ban rates.
-3. Side / first-pick awareness; tighter synergy when GRID gives real pair rates.
+2. ~~GRID data: estimate comfort / threats / pair rates from match history.~~ Done as `fearless_ledger.estimate` over a GRID Series State-like dump (`examples/grid_history.json`). Hook up a live pull with `GRID_API_KEY` via `grid_client`.
+3. ~~Side / first-pick awareness.~~ Done (blue/red availability + first-pick/counter bonuses, Python and browser). Next: tighter synergy when a live GRID pull gives real pair rates.
 4. Export a one-page pre-series plan for the coaching staff.
 
 ## JetBrains tools

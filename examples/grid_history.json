@@ -1,0 +1,1094 @@
+{
+  "_note": "Illustrative fixture in a GRID Series State-like shape (end-of-series teams, sides, characters, bans). Not a live GRID pull. Swap for fearless_ledger.grid_client.fetch_team_history once GRID_API_KEY is set.",
+  "team": "Demo",
+  "series": [
+    {
+      "id": "fixture-01",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Sylas"
+                },
+                {
+                  "role": "bot",
+                  "character": "Varus"
+                },
+                {
+                  "role": "support",
+                  "character": "Rell"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Ksante"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Lee Sin"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Kalista"
+                },
+                {
+                  "role": "support",
+                  "character": "Nautilus"
+                }
+              ],
+              "bans": [
+                "Orianna",
+                "Kalista"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-02",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Gnar"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Xin Zhao"
+                },
+                {
+                  "role": "mid",
+                  "character": "Orianna"
+                },
+                {
+                  "role": "bot",
+                  "character": "Xayah"
+                },
+                {
+                  "role": "support",
+                  "character": "Rakan"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Jax"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Jinx"
+                },
+                {
+                  "role": "support",
+                  "character": "Thresh"
+                }
+              ],
+              "bans": [
+                "Aatrox",
+                "Kalista"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-03",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Sejuani"
+                },
+                {
+                  "role": "mid",
+                  "character": "Sylas"
+                },
+                {
+                  "role": "bot",
+                  "character": "Varus"
+                },
+                {
+                  "role": "support",
+                  "character": "Rell"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Renekton"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Lee Sin"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Kalista"
+                },
+                {
+                  "role": "support",
+                  "character": "Braum"
+                }
+              ],
+              "bans": [
+                "Orianna",
+                "Vi"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-04",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "red",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Jax"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Lee Sin"
+                },
+                {
+                  "role": "mid",
+                  "character": "Taliyah"
+                },
+                {
+                  "role": "bot",
+                  "character": "Ezreal"
+                },
+                {
+                  "role": "support",
+                  "character": "Nautilus"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "blue",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Varus"
+                },
+                {
+                  "role": "support",
+                  "character": "Rakan"
+                }
+              ],
+              "bans": [
+                "Sylas",
+                "Kalista"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-05",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "blue",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Rumble"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Orianna"
+                },
+                {
+                  "role": "bot",
+                  "character": "Kalista"
+                },
+                {
+                  "role": "support",
+                  "character": "Rakan"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "red",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Gnar"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Xin Zhao"
+                },
+                {
+                  "role": "mid",
+                  "character": "Syndra"
+                },
+                {
+                  "role": "bot",
+                  "character": "Jinx"
+                },
+                {
+                  "role": "support",
+                  "character": "Rell"
+                }
+              ],
+              "bans": [
+                "Azir",
+                "Aatrox"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-06",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Xin Zhao"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Varus"
+                },
+                {
+                  "role": "support",
+                  "character": "Rell"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Sion"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Maokai"
+                },
+                {
+                  "role": "mid",
+                  "character": "Sylas"
+                },
+                {
+                  "role": "bot",
+                  "character": "Ashe"
+                },
+                {
+                  "role": "support",
+                  "character": "Lulu"
+                }
+              ],
+              "bans": [
+                "Kalista",
+                "Orianna"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-07",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "red",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Jax"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Lee Sin"
+                },
+                {
+                  "role": "mid",
+                  "character": "Sylas"
+                },
+                {
+                  "role": "bot",
+                  "character": "Ezreal"
+                },
+                {
+                  "role": "support",
+                  "character": "Alistar"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "blue",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Rumble"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Jinx"
+                },
+                {
+                  "role": "support",
+                  "character": "Rakan"
+                }
+              ],
+              "bans": [
+                "Aatrox",
+                "Kalista"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-08",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Taliyah"
+                },
+                {
+                  "role": "bot",
+                  "character": "Xayah"
+                },
+                {
+                  "role": "support",
+                  "character": "Rakan"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Ksante"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Wukong"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Kalista"
+                },
+                {
+                  "role": "support",
+                  "character": "Nautilus"
+                }
+              ],
+              "bans": [
+                "Orianna",
+                "Varus"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-09",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Renekton"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Maokai"
+                },
+                {
+                  "role": "mid",
+                  "character": "Galio"
+                },
+                {
+                  "role": "bot",
+                  "character": "Ashe"
+                },
+                {
+                  "role": "support",
+                  "character": "Braum"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Orianna"
+                },
+                {
+                  "role": "bot",
+                  "character": "Kalista"
+                },
+                {
+                  "role": "support",
+                  "character": "Rell"
+                }
+              ],
+              "bans": [
+                "Azir",
+                "Sylas"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-10",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Rumble"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Sejuani"
+                },
+                {
+                  "role": "mid",
+                  "character": "Orianna"
+                },
+                {
+                  "role": "bot",
+                  "character": "Varus"
+                },
+                {
+                  "role": "support",
+                  "character": "Rell"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Jax"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Lee Sin"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Jinx"
+                },
+                {
+                  "role": "support",
+                  "character": "Thresh"
+                }
+              ],
+              "bans": [
+                "Aatrox",
+                "Kalista"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-11",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "red",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Jax"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Wukong"
+                },
+                {
+                  "role": "mid",
+                  "character": "Sylas"
+                },
+                {
+                  "role": "bot",
+                  "character": "Ezreal"
+                },
+                {
+                  "role": "support",
+                  "character": "Alistar"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "blue",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Gnar"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Kalista"
+                },
+                {
+                  "role": "support",
+                  "character": "Rakan"
+                }
+              ],
+              "bans": [
+                "Aatrox",
+                "Orianna"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-12",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Sylas"
+                },
+                {
+                  "role": "bot",
+                  "character": "Jinx"
+                },
+                {
+                  "role": "support",
+                  "character": "Nautilus"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Ksante"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Xin Zhao"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Kalista"
+                },
+                {
+                  "role": "support",
+                  "character": "Rell"
+                }
+              ],
+              "bans": [
+                "Orianna",
+                "Varus"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-13",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Sion"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Lee Sin"
+                },
+                {
+                  "role": "mid",
+                  "character": "Ahri"
+                },
+                {
+                  "role": "bot",
+                  "character": "Ashe"
+                },
+                {
+                  "role": "support",
+                  "character": "Braum"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Xayah"
+                },
+                {
+                  "role": "support",
+                  "character": "Rakan"
+                }
+              ],
+              "bans": [
+                "Kalista",
+                "Sylas"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-14",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Xin Zhao"
+                },
+                {
+                  "role": "mid",
+                  "character": "Orianna"
+                },
+                {
+                  "role": "bot",
+                  "character": "Xayah"
+                },
+                {
+                  "role": "support",
+                  "character": "Rakan"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Renekton"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Sejuani"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Kalista"
+                },
+                {
+                  "role": "support",
+                  "character": "Leona"
+                }
+              ],
+              "bans": [
+                "Sylas",
+                "Varus"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-15",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "red",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Jax"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Lee Sin"
+                },
+                {
+                  "role": "mid",
+                  "character": "Sylas"
+                },
+                {
+                  "role": "bot",
+                  "character": "Ezreal"
+                },
+                {
+                  "role": "support",
+                  "character": "Rakan"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "blue",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Rumble"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Jinx"
+                },
+                {
+                  "role": "support",
+                  "character": "Nautilus"
+                }
+              ],
+              "bans": [
+                "Aatrox",
+                "Kalista"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixture-16",
+      "games": [
+        {
+          "teams": [
+            {
+              "name": "Demo",
+              "side": "blue",
+              "won": true,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Aatrox"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Vi"
+                },
+                {
+                  "role": "mid",
+                  "character": "Azir"
+                },
+                {
+                  "role": "bot",
+                  "character": "Varus"
+                },
+                {
+                  "role": "support",
+                  "character": "Rell"
+                }
+              ],
+              "bans": []
+            },
+            {
+              "name": "Opponent",
+              "side": "red",
+              "won": false,
+              "players": [
+                {
+                  "role": "top",
+                  "character": "Gnar"
+                },
+                {
+                  "role": "jungle",
+                  "character": "Maokai"
+                },
+                {
+                  "role": "mid",
+                  "character": "Syndra"
+                },
+                {
+                  "role": "bot",
+                  "character": "Kalista"
+                },
+                {
+                  "role": "support",
+                  "character": "Braum"
+                }
+              ],
+              "bans": [
+                "Orianna",
+                "Kalista"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,14 @@
 // Fearless Ledger planner — browser/Node port of fearless_ledger/planner.py.
 // Exact assignment via the Hungarian algorithm; mid-jungle and bot-support
-// pairs are enumerated so synergy bonuses enter the objective. No dependencies.
+// pairs are enumerated so synergy bonuses enter the objective. Optional
+// blue/red sides change availability (ban-only on blue) and add first-pick
+// / counter-pick bonuses. No dependencies.
 (function (root) {
   "use strict";
   const ROLES = ["top", "jungle", "mid", "bot", "support"];
   const PAIR_GROUPS = [["mid", "jungle"], ["bot", "support"]];
   const ENUM_CAP = 2000000;
+  const BAN_SHARE = 0.5;
 
   function seriesReach(bestOf, pWin, played, score) {
     if (pWin === undefined) pWin = 0.5;
@@ -86,7 +89,38 @@
     return out;
   }
 
-  function avail(threats, c, k) { return Math.pow(1 - (threats[c] || 0), k + 1); }
+  function resolveSides(sides, bestOf) {
+    if (sides === undefined || sides === null || sides === false || sides === "") return null;
+    if (sides === true || (typeof sides === "string" && ["alternate", "alt", "blue-first", "blue_first"].indexOf(sides.toLowerCase()) >= 0)) {
+      return Array.from({ length: bestOf }, (_, i) => i % 2 === 0 ? "blue" : "red");
+    }
+    if (typeof sides === "string" && ["red-first", "red_first"].indexOf(sides.toLowerCase()) >= 0) {
+      return Array.from({ length: bestOf }, (_, i) => i % 2 === 0 ? "red" : "blue");
+    }
+    const out = Array.from(sides).map(s => String(s).trim().toLowerCase());
+    if (out.length < bestOf) throw new Error("sides has " + out.length + " entries, need " + bestOf);
+    return out.slice(0, bestOf);
+  }
+
+  function sideOf(sides, g) {
+    if (!sides) return null;
+    const i = g - 1;
+    return i >= 0 && i < sides.length ? sides[i] : null;
+  }
+
+  function sideBonus(sidePrefs, c, side) {
+    if (!sidePrefs || !side) return 0;
+    const table = sidePrefs[side === "blue" ? "first_pick" : "counter"] || {};
+    return +(table[c] || 0);
+  }
+
+  function avail(threats, c, k, side, banShare) {
+    if (banShare === undefined) banShare = BAN_SHARE;
+    let t = +(threats[c] || 0);
+    if (t < 0) t = 0; if (t > 0.95) t = 0.95;
+    const p = side === "blue" ? t * banShare : t;
+    return Math.pow(1 - p, k + 1);
+  }
 
   function npr(n, k) {
     if (k < 0 || k > n) return 0;
@@ -107,13 +141,17 @@
     return out;
   }
 
-  function soloAssign(role, pools, games, reach, startGame, threats, used) {
+  function slotWeight(reach, threats, pools, g, startGame, role, c, sides, sidePrefs, banShare) {
+    const k = g - startGame;
+    const side = sideOf(sides, g);
+    const val = pools[role][c] + sideBonus(sidePrefs, c, side);
+    return reach[g - 1] * avail(threats, c, k, side, banShare) * val;
+  }
+
+  function soloAssign(role, pools, games, reach, startGame, threats, used, sides, sidePrefs, banShare) {
     const champs = Object.keys(pools[role] || {}).filter(c => !used.has(c)).sort();
     if (!games.length || !champs.length) return { plan: {}, total: 0 };
-    const W = games.map(g => {
-      const k = g - startGame;
-      return champs.map(c => reach[g - 1] * avail(threats, c, k) * pools[role][c]);
-    });
+    const W = games.map(g => champs.map(c => slotWeight(reach, threats, pools, g, startGame, role, c, sides, sidePrefs, banShare)));
     const plan = {}, total = { v: 0 };
     for (const [i, j] of maxAssign(W)) {
       if (j < 0 || W[i][j] <= -1e5) continue;
@@ -124,20 +162,21 @@
     return { plan, total: total.v };
   }
 
-  function pairAssign(r1, r2, pools, games, reach, startGame, threats, used, bonusMap) {
+  function pairAssign(r1, r2, pools, games, reach, startGame, threats, used, bonusMap, sides, sidePrefs, banShare) {
     const c1s = Object.keys(pools[r1] || {}).filter(c => !used.has(c));
     const c2s = Object.keys(pools[r2] || {}).filter(c => !used.has(c));
     const G = games.length;
     if (!G) return { plan: {}, total: 0 };
-    const w = (g, c, role) => reach[g - 1] * avail(threats, c, g - startGame) * pools[role][c];
+    const w = (g, c, role) => slotWeight(reach, threats, pools, g, startGame, role, c, sides, sidePrefs, banShare);
     const b = (g, a, bb) => {
       if (!bonusMap) return 0;
       const k = g - startGame;
-      return reach[g - 1] * avail(threats, a, k) * avail(threats, bb, k) * (bonusMap[a + "+" + bb] || 0);
+      const side = sideOf(sides, g);
+      return reach[g - 1] * avail(threats, a, k, side, banShare) * avail(threats, bb, k, side, banShare) * (bonusMap[a + "+" + bb] || 0);
     };
     if (!bonusMap || !Object.keys(bonusMap).length) {
-      const a1 = soloAssign(r1, pools, games, reach, startGame, threats, used);
-      const a2 = soloAssign(r2, pools, games, reach, startGame, threats, used);
+      const a1 = soloAssign(r1, pools, games, reach, startGame, threats, used, sides, sidePrefs, banShare);
+      const a2 = soloAssign(r2, pools, games, reach, startGame, threats, used, sides, sidePrefs, banShare);
       const plan = {};
       for (const g of games) plan[g] = Object.assign({}, a1.plan[g], a2.plan[g]);
       return { plan, total: a1.total + a2.total };
@@ -164,8 +203,8 @@
       }
       return { plan, total: best > -1e17 ? best : 0 };
     }
-    const a1 = soloAssign(r1, pools, games, reach, startGame, threats, used);
-    const a2 = soloAssign(r2, pools, games, reach, startGame, threats, used);
+    const a1 = soloAssign(r1, pools, games, reach, startGame, threats, used, sides, sidePrefs, banShare);
+    const a2 = soloAssign(r2, pools, games, reach, startGame, threats, used, sides, sidePrefs, banShare);
     const plan = {};
     for (const g of games) plan[g] = Object.assign({}, a1.plan[g], a2.plan[g]);
     const score = () => {
@@ -199,16 +238,19 @@
     const threats = opts.threats || {}, used = new Set(opts.used || []);
     const startGame = opts.startGame || 1, score = opts.score || [0, 0];
     const syn = parseSynergies(opts.synergies);
+    const sides = resolveSides(opts.sides, bestOf);
+    const sidePrefs = opts.sidePrefs || opts.side_prefs || null;
+    const banShare = opts.banShare == null ? BAN_SHARE : opts.banShare;
     const games = []; for (let g = startGame; g <= bestOf; g++) games.push(g);
     const reach = seriesReach(bestOf, pWin, startGame - 1, score);
     const plan = {}; for (const g of games) plan[g] = {};
     let total = 0;
-    const top = soloAssign("top", pools, games, reach, startGame, threats, used);
+    const top = soloAssign("top", pools, games, reach, startGame, threats, used, sides, sidePrefs, banShare);
     for (const g of games) Object.assign(plan[g], top.plan[g]);
     total += top.total;
     const hits = [];
     for (const [r1, r2] of PAIR_GROUPS) {
-      const part = pairAssign(r1, r2, pools, games, reach, startGame, threats, used, syn[r1 + "+" + r2]);
+      const part = pairAssign(r1, r2, pools, games, reach, startGame, threats, used, syn[r1 + "+" + r2], sides, sidePrefs, banShare);
       for (const g of games) Object.assign(plan[g], part.plan[g]);
       total += part.total;
     }
@@ -223,7 +265,9 @@
       }
     }
     const reachMap = {}; reach.forEach((x, i) => reachMap[i + 1] = Math.round(x * 1000) / 1000);
-    return { plan, reach: reachMap, expectedValue: Math.round(total * 1000) / 1000, synergies: hits };
+    const sideMap = sides ? {} : null;
+    if (sides) for (let g = 1; g <= bestOf; g++) sideMap[g] = sides[g - 1];
+    return { plan, reach: reachMap, expectedValue: Math.round(total * 1000) / 1000, synergies: hits, sides: sideMap };
   }
 
   function greedyBaseline(pools, bestOf) {
@@ -248,24 +292,29 @@
     const bestOf = opts.bestOf || 5, pWin = opts.pWin == null ? 0.5 : opts.pWin;
     const threats = opts.threats || {}, startGame = opts.startGame || 1, score = opts.score || [0, 0];
     const syn = parseSynergies(opts.synergies);
+    const sides = resolveSides(opts.sides, bestOf);
+    const sidePrefs = opts.sidePrefs || opts.side_prefs || null;
+    const banShare = opts.banShare == null ? BAN_SHARE : opts.banShare;
     const reach = seriesReach(bestOf, pWin, startGame - 1, score);
     let total = 0;
     for (const [gs, roles] of Object.entries(plan)) {
       const g = Number(gs), k = g - startGame;
+      const side = sideOf(sides, g);
       for (const [r, pick] of Object.entries(roles)) {
         const c = pick.champion;
-        total += reach[g - 1] * avail(threats, c, k) * pools[r][c];
+        const val = pools[r][c] + sideBonus(sidePrefs, c, side);
+        total += reach[g - 1] * avail(threats, c, k, side, banShare) * val;
       }
       for (const [r1, r2] of PAIR_GROUPS) {
         if (roles[r1] && roles[r2]) {
           const bonus = (syn[r1 + "+" + r2] || {})[roles[r1].champion + "+" + roles[r2].champion] || 0;
-          if (bonus) total += reach[g - 1] * avail(threats, roles[r1].champion, k) * avail(threats, roles[r2].champion, k) * bonus;
+          if (bonus) total += reach[g - 1] * avail(threats, roles[r1].champion, k, side, banShare) * avail(threats, roles[r2].champion, k, side, banShare) * bonus;
         }
       }
     }
     return Math.round(total * 1000) / 1000;
   }
 
-  const api = { ROLES, PAIR_GROUPS, seriesReach, maxAssign, planSeries, greedyBaseline, evaluatePlan, parseSynergies };
+  const api = { ROLES, PAIR_GROUPS, BAN_SHARE, seriesReach, maxAssign, planSeries, greedyBaseline, evaluatePlan, parseSynergies, resolveSides };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.FearlessLedger = api;
 })(typeof self !== "undefined" ? self : this);

@@ -16,6 +16,7 @@
     <label>Series <select id="bestOf"><option value="3">Bo3</option><option value="5" selected>Bo5</option></select></label>
     <label>Est. win rate <input id="pWin" type="number" min="0.05" max="0.95" step="0.05" value="0.5"></label>
     <label>Score <input id="scoreUs" type="number" min="0" max="2" value="0"> – <input id="scoreThem" type="number" min="0" max="2" value="0"></label>
+    <label>Sides <select id="sides"><option value="">Ignore</option><option value="alternate" selected>G1 Blue, alternate</option><option value="red-first">G1 Red, alternate</option></select></label>
     <span id="nextGame"></span>
     <button id="reset">Reset series</button>
     <button id="loadDemo">Load demo</button>
@@ -45,13 +46,15 @@
       <div id="threats"></div>
       <h2>Synergy pairs <small>bonus if both are played in the same game</small></h2>
       <div id="synergies"></div>
+      <h2>Side prefs <small>first-pick bonus on blue, counter-pick bonus on red</small></h2>
+      <div id="sidePrefs"></div>
       <h2>Edit data as JSON</h2>
       <textarea id="json" rows="14" spellcheck="false"></textarea>
       <button id="applyJson">Apply JSON</button> <span id="jsonErr" class="err"></span>
     </div>
   </section>
 </main>
-<footer>Fictional demo data. Model: weight = P(game played) × P(still open) × value; each champion used at most once in the series; solved exactly as a linear assignment (Hungarian algorithm).</footer>
+<footer>Fictional demo data. Model: weight = P(game played) × P(still open | side) × (value + side bonus). On blue only the ban half of a threat applies (you can first-pick after bans); on red the full threat applies. Each champion used at most once; solved exactly.</footer>
 <div id="fatal" class="err"></div>
 <script>window.addEventListener("error",function(e){document.getElementById("fatal").textContent="Error: "+e.message+" ("+(e.filename||"")+":"+e.lineno+")";});</script>
 <script src="planner.js"></script>
