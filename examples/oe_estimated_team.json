@@ -1,0 +1,87 @@
+{
+  "team": "Demo",
+  "n_games": 16,
+  "pools": {
+    "top": {
+      "Aatrox": 9.42,
+      "Jax": 8.42,
+      "Rumble": 4.92,
+      "Gnar": 1.7,
+      "Renekton": 1.7,
+      "Sion": 1.7
+    },
+    "jungle": {
+      "Vi": 8.07,
+      "Lee Sin": 7.42,
+      "Sejuani": 6.92,
+      "Xin Zhao": 6.46,
+      "Wukong": 5.7,
+      "Maokai": 1.7
+    },
+    "mid": {
+      "Sylas": 9.19,
+      "Taliyah": 6.92,
+      "Azir": 6.92,
+      "Orianna": 6.42,
+      "Galio": 1.7,
+      "Ahri": 1.7
+    },
+    "bot": {
+      "Varus": 8.87,
+      "Ezreal": 8.42,
+      "Xayah": 6.46,
+      "Jinx": 5.7,
+      "Ashe": 2.92,
+      "Kalista": 1.7
+    },
+    "support": {
+      "Rell": 8.87,
+      "Rakan": 7.27,
+      "Nautilus": 6.92,
+      "Alistar": 6.92,
+      "Braum": 2.92
+    }
+  },
+  "threats": {
+    "Azir": 0.85,
+    "Kalista": 0.85,
+    "Aatrox": 0.562,
+    "Orianna": 0.5,
+    "Vi": 0.5,
+    "Jinx": 0.312,
+    "Sylas": 0.312,
+    "Varus": 0.25,
+    "Rakan": 0.25,
+    "Ksante": 0.188,
+    "Lee Sin": 0.188,
+    "Nautilus": 0.188,
+    "Gnar": 0.188,
+    "Rell": 0.188,
+    "Jax": 0.125,
+    "Thresh": 0.125,
+    "Renekton": 0.125,
+    "Braum": 0.125,
+    "Xin Zhao": 0.125,
+    "Syndra": 0.125,
+    "Maokai": 0.125,
+    "Rumble": 0.125
+  },
+  "synergies": {
+    "mid+jungle": {
+      "Sylas+Vi": 1.5,
+      "Orianna+Xin Zhao": 1.5,
+      "Sylas+Lee Sin": 1.5
+    },
+    "bot+support": {
+      "Varus+Rell": 2.25,
+      "Xayah+Rakan": 1.75,
+      "Ezreal+Alistar": 1.5,
+      "Ashe+Braum": 1.5
+    }
+  },
+  "notes": [
+    "16 games for Demo"
+  ],
+  "_note": "Estimated from 16 historical games for Demo. comfort = 6*(1-exp(-n/3)) + 4*winrate; threat = (opp picks+bans)/games; synergy bonus = 1+4*(co-occ/games) if co-occ>=2, cap 3. Source: Oracle's Elixir CSV examples/oe_history.csv.",
+  "source": "oracles-elixir"
+}

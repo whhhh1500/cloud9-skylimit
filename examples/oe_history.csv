@@ -1,0 +1,193 @@
+gameid,datacompleteness,league,year,split,date,game,patch,participantid,side,position,player,teamname,champion,ban1,ban2,ban3,ban4,ban5,result
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,1,Blue,top,DEM top,Demo,Aatrox,,,,,,1
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,2,Blue,jng,DEM jun,Demo,Vi,,,,,,1
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,3,Blue,mid,DEM mid,Demo,Sylas,,,,,,1
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,4,Blue,bot,DEM bot,Demo,Varus,,,,,,1
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,5,Blue,sup,DEM sup,Demo,Rell,,,,,,1
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,100,Blue,team,,Demo,,,,,,,1
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,6,Red,top,OPP top,Opponent,Ksante,Orianna,Kalista,,,,0
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,7,Red,jng,OPP jun,Opponent,Lee Sin,Orianna,Kalista,,,,0
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,8,Red,mid,OPP mid,Opponent,Azir,Orianna,Kalista,,,,0
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,9,Red,bot,OPP bot,Opponent,Kalista,Orianna,Kalista,,,,0
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,10,Red,sup,OPP sup,Opponent,Nautilus,Orianna,Kalista,,,,0
+DEMO-001,complete,DEMO,2026,Fixture,2026-01-01,1,16.1,200,Red,team,,Opponent,,Orianna,Kalista,,,,0
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,6,Red,top,DEM top,Demo,Gnar,,,,,,0
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,7,Red,jng,DEM jun,Demo,Xin Zhao,,,,,,0
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,8,Red,mid,DEM mid,Demo,Orianna,,,,,,0
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,9,Red,bot,DEM bot,Demo,Xayah,,,,,,0
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,10,Red,sup,DEM sup,Demo,Rakan,,,,,,0
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,200,Red,team,,Demo,,,,,,,0
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,1,Blue,top,OPP top,Opponent,Jax,Aatrox,Kalista,,,,1
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,2,Blue,jng,OPP jun,Opponent,Vi,Aatrox,Kalista,,,,1
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,3,Blue,mid,OPP mid,Opponent,Azir,Aatrox,Kalista,,,,1
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,4,Blue,bot,OPP bot,Opponent,Jinx,Aatrox,Kalista,,,,1
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,5,Blue,sup,OPP sup,Opponent,Thresh,Aatrox,Kalista,,,,1
+DEMO-002,complete,DEMO,2026,Fixture,2026-01-02,1,16.1,100,Blue,team,,Opponent,,Aatrox,Kalista,,,,1
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,1,Blue,top,DEM top,Demo,Aatrox,,,,,,1
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,2,Blue,jng,DEM jun,Demo,Sejuani,,,,,,1
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,3,Blue,mid,DEM mid,Demo,Sylas,,,,,,1
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,4,Blue,bot,DEM bot,Demo,Varus,,,,,,1
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,5,Blue,sup,DEM sup,Demo,Rell,,,,,,1
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,100,Blue,team,,Demo,,,,,,,1
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,6,Red,top,OPP top,Opponent,Renekton,Orianna,Vi,,,,0
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,7,Red,jng,OPP jun,Opponent,Lee Sin,Orianna,Vi,,,,0
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,8,Red,mid,OPP mid,Opponent,Azir,Orianna,Vi,,,,0
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,9,Red,bot,OPP bot,Opponent,Kalista,Orianna,Vi,,,,0
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,10,Red,sup,OPP sup,Opponent,Braum,Orianna,Vi,,,,0
+DEMO-003,complete,DEMO,2026,Fixture,2026-01-03,1,16.1,200,Red,team,,Opponent,,Orianna,Vi,,,,0
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,6,Red,top,DEM top,Demo,Jax,,,,,,1
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,7,Red,jng,DEM jun,Demo,Lee Sin,,,,,,1
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,8,Red,mid,DEM mid,Demo,Taliyah,,,,,,1
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,9,Red,bot,DEM bot,Demo,Ezreal,,,,,,1
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,10,Red,sup,DEM sup,Demo,Nautilus,,,,,,1
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,200,Red,team,,Demo,,,,,,,1
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,1,Blue,top,OPP top,Opponent,Aatrox,Sylas,Kalista,,,,0
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,2,Blue,jng,OPP jun,Opponent,Vi,Sylas,Kalista,,,,0
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,3,Blue,mid,OPP mid,Opponent,Azir,Sylas,Kalista,,,,0
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,4,Blue,bot,OPP bot,Opponent,Varus,Sylas,Kalista,,,,0
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,5,Blue,sup,OPP sup,Opponent,Rakan,Sylas,Kalista,,,,0
+DEMO-004,complete,DEMO,2026,Fixture,2026-01-04,1,16.1,100,Blue,team,,Opponent,,Sylas,Kalista,,,,0
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,1,Blue,top,DEM top,Demo,Rumble,,,,,,0
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,2,Blue,jng,DEM jun,Demo,Vi,,,,,,0
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,3,Blue,mid,DEM mid,Demo,Orianna,,,,,,0
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,4,Blue,bot,DEM bot,Demo,Kalista,,,,,,0
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,5,Blue,sup,DEM sup,Demo,Rakan,,,,,,0
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,100,Blue,team,,Demo,,,,,,,0
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,6,Red,top,OPP top,Opponent,Gnar,Azir,Aatrox,,,,1
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,7,Red,jng,OPP jun,Opponent,Xin Zhao,Azir,Aatrox,,,,1
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,8,Red,mid,OPP mid,Opponent,Syndra,Azir,Aatrox,,,,1
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,9,Red,bot,OPP bot,Opponent,Jinx,Azir,Aatrox,,,,1
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,10,Red,sup,OPP sup,Opponent,Rell,Azir,Aatrox,,,,1
+DEMO-005,complete,DEMO,2026,Fixture,2026-01-05,1,16.1,200,Red,team,,Opponent,,Azir,Aatrox,,,,1
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,1,Blue,top,DEM top,Demo,Aatrox,,,,,,1
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,2,Blue,jng,DEM jun,Demo,Xin Zhao,,,,,,1
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,3,Blue,mid,DEM mid,Demo,Azir,,,,,,1
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,4,Blue,bot,DEM bot,Demo,Varus,,,,,,1
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,5,Blue,sup,DEM sup,Demo,Rell,,,,,,1
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,100,Blue,team,,Demo,,,,,,,1
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,6,Red,top,OPP top,Opponent,Sion,Kalista,Orianna,,,,0
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,7,Red,jng,OPP jun,Opponent,Maokai,Kalista,Orianna,,,,0
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,8,Red,mid,OPP mid,Opponent,Sylas,Kalista,Orianna,,,,0
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,9,Red,bot,OPP bot,Opponent,Ashe,Kalista,Orianna,,,,0
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,10,Red,sup,OPP sup,Opponent,Lulu,Kalista,Orianna,,,,0
+DEMO-006,complete,DEMO,2026,Fixture,2026-01-06,1,16.1,200,Red,team,,Opponent,,Kalista,Orianna,,,,0
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,6,Red,top,DEM top,Demo,Jax,,,,,,1
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,7,Red,jng,DEM jun,Demo,Lee Sin,,,,,,1
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,8,Red,mid,DEM mid,Demo,Sylas,,,,,,1
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,9,Red,bot,DEM bot,Demo,Ezreal,,,,,,1
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,10,Red,sup,DEM sup,Demo,Alistar,,,,,,1
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,200,Red,team,,Demo,,,,,,,1
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,1,Blue,top,OPP top,Opponent,Rumble,Aatrox,Kalista,,,,0
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,2,Blue,jng,OPP jun,Opponent,Vi,Aatrox,Kalista,,,,0
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,3,Blue,mid,OPP mid,Opponent,Azir,Aatrox,Kalista,,,,0
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,4,Blue,bot,OPP bot,Opponent,Jinx,Aatrox,Kalista,,,,0
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,5,Blue,sup,OPP sup,Opponent,Rakan,Aatrox,Kalista,,,,0
+DEMO-007,complete,DEMO,2026,Fixture,2026-01-07,1,16.1,100,Blue,team,,Opponent,,Aatrox,Kalista,,,,0
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,1,Blue,top,DEM top,Demo,Aatrox,,,,,,1
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,2,Blue,jng,DEM jun,Demo,Vi,,,,,,1
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,3,Blue,mid,DEM mid,Demo,Taliyah,,,,,,1
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,4,Blue,bot,DEM bot,Demo,Xayah,,,,,,1
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,5,Blue,sup,DEM sup,Demo,Rakan,,,,,,1
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,100,Blue,team,,Demo,,,,,,,1
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,6,Red,top,OPP top,Opponent,Ksante,Orianna,Varus,,,,0
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,7,Red,jng,OPP jun,Opponent,Wukong,Orianna,Varus,,,,0
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,8,Red,mid,OPP mid,Opponent,Azir,Orianna,Varus,,,,0
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,9,Red,bot,OPP bot,Opponent,Kalista,Orianna,Varus,,,,0
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,10,Red,sup,OPP sup,Opponent,Nautilus,Orianna,Varus,,,,0
+DEMO-008,complete,DEMO,2026,Fixture,2026-01-08,1,16.1,200,Red,team,,Opponent,,Orianna,Varus,,,,0
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,6,Red,top,DEM top,Demo,Renekton,,,,,,0
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,7,Red,jng,DEM jun,Demo,Maokai,,,,,,0
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,8,Red,mid,DEM mid,Demo,Galio,,,,,,0
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,9,Red,bot,DEM bot,Demo,Ashe,,,,,,0
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,10,Red,sup,DEM sup,Demo,Braum,,,,,,0
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,200,Red,team,,Demo,,,,,,,0
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,1,Blue,top,OPP top,Opponent,Aatrox,Azir,Sylas,,,,1
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,2,Blue,jng,OPP jun,Opponent,Vi,Azir,Sylas,,,,1
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,3,Blue,mid,OPP mid,Opponent,Orianna,Azir,Sylas,,,,1
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,4,Blue,bot,OPP bot,Opponent,Kalista,Azir,Sylas,,,,1
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,5,Blue,sup,OPP sup,Opponent,Rell,Azir,Sylas,,,,1
+DEMO-009,complete,DEMO,2026,Fixture,2026-01-09,1,16.1,100,Blue,team,,Opponent,,Azir,Sylas,,,,1
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,1,Blue,top,DEM top,Demo,Rumble,,,,,,1
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,2,Blue,jng,DEM jun,Demo,Sejuani,,,,,,1
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,3,Blue,mid,DEM mid,Demo,Orianna,,,,,,1
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,4,Blue,bot,DEM bot,Demo,Varus,,,,,,1
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,5,Blue,sup,DEM sup,Demo,Rell,,,,,,1
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,100,Blue,team,,Demo,,,,,,,1
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,6,Red,top,OPP top,Opponent,Jax,Aatrox,Kalista,,,,0
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,7,Red,jng,OPP jun,Opponent,Lee Sin,Aatrox,Kalista,,,,0
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,8,Red,mid,OPP mid,Opponent,Azir,Aatrox,Kalista,,,,0
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,9,Red,bot,OPP bot,Opponent,Jinx,Aatrox,Kalista,,,,0
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,10,Red,sup,OPP sup,Opponent,Thresh,Aatrox,Kalista,,,,0
+DEMO-010,complete,DEMO,2026,Fixture,2026-01-10,1,16.1,200,Red,team,,Opponent,,Aatrox,Kalista,,,,0
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,6,Red,top,DEM top,Demo,Jax,,,,,,1
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,7,Red,jng,DEM jun,Demo,Wukong,,,,,,1
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,8,Red,mid,DEM mid,Demo,Sylas,,,,,,1
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,9,Red,bot,DEM bot,Demo,Ezreal,,,,,,1
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,10,Red,sup,DEM sup,Demo,Alistar,,,,,,1
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,200,Red,team,,Demo,,,,,,,1
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,1,Blue,top,OPP top,Opponent,Gnar,Aatrox,Orianna,,,,0
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,2,Blue,jng,OPP jun,Opponent,Vi,Aatrox,Orianna,,,,0
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,3,Blue,mid,OPP mid,Opponent,Azir,Aatrox,Orianna,,,,0
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,4,Blue,bot,OPP bot,Opponent,Kalista,Aatrox,Orianna,,,,0
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,5,Blue,sup,OPP sup,Opponent,Rakan,Aatrox,Orianna,,,,0
+DEMO-011,complete,DEMO,2026,Fixture,2026-01-11,1,16.1,100,Blue,team,,Opponent,,Aatrox,Orianna,,,,0
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,1,Blue,top,DEM top,Demo,Aatrox,,,,,,1
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,2,Blue,jng,DEM jun,Demo,Vi,,,,,,1
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,3,Blue,mid,DEM mid,Demo,Sylas,,,,,,1
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,4,Blue,bot,DEM bot,Demo,Jinx,,,,,,1
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,5,Blue,sup,DEM sup,Demo,Nautilus,,,,,,1
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,100,Blue,team,,Demo,,,,,,,1
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,6,Red,top,OPP top,Opponent,Ksante,Orianna,Varus,,,,0
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,7,Red,jng,OPP jun,Opponent,Xin Zhao,Orianna,Varus,,,,0
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,8,Red,mid,OPP mid,Opponent,Azir,Orianna,Varus,,,,0
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,9,Red,bot,OPP bot,Opponent,Kalista,Orianna,Varus,,,,0
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,10,Red,sup,OPP sup,Opponent,Rell,Orianna,Varus,,,,0
+DEMO-012,complete,DEMO,2026,Fixture,2026-01-12,1,16.1,200,Red,team,,Opponent,,Orianna,Varus,,,,0
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,6,Red,top,DEM top,Demo,Sion,,,,,,0
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,7,Red,jng,DEM jun,Demo,Lee Sin,,,,,,0
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,8,Red,mid,DEM mid,Demo,Ahri,,,,,,0
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,9,Red,bot,DEM bot,Demo,Ashe,,,,,,0
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,10,Red,sup,DEM sup,Demo,Braum,,,,,,0
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,200,Red,team,,Demo,,,,,,,0
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,1,Blue,top,OPP top,Opponent,Aatrox,Kalista,Sylas,,,,1
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,2,Blue,jng,OPP jun,Opponent,Vi,Kalista,Sylas,,,,1
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,3,Blue,mid,OPP mid,Opponent,Azir,Kalista,Sylas,,,,1
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,4,Blue,bot,OPP bot,Opponent,Xayah,Kalista,Sylas,,,,1
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,5,Blue,sup,OPP sup,Opponent,Rakan,Kalista,Sylas,,,,1
+DEMO-013,complete,DEMO,2026,Fixture,2026-01-13,1,16.1,100,Blue,team,,Opponent,,Kalista,Sylas,,,,1
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,1,Blue,top,DEM top,Demo,Aatrox,,,,,,1
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,2,Blue,jng,DEM jun,Demo,Xin Zhao,,,,,,1
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,3,Blue,mid,DEM mid,Demo,Orianna,,,,,,1
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,4,Blue,bot,DEM bot,Demo,Xayah,,,,,,1
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,5,Blue,sup,DEM sup,Demo,Rakan,,,,,,1
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,100,Blue,team,,Demo,,,,,,,1
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,6,Red,top,OPP top,Opponent,Renekton,Sylas,Varus,,,,0
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,7,Red,jng,OPP jun,Opponent,Sejuani,Sylas,Varus,,,,0
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,8,Red,mid,OPP mid,Opponent,Azir,Sylas,Varus,,,,0
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,9,Red,bot,OPP bot,Opponent,Kalista,Sylas,Varus,,,,0
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,10,Red,sup,OPP sup,Opponent,Leona,Sylas,Varus,,,,0
+DEMO-014,complete,DEMO,2026,Fixture,2026-01-14,1,16.1,200,Red,team,,Opponent,,Sylas,Varus,,,,0
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,6,Red,top,DEM top,Demo,Jax,,,,,,1
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,7,Red,jng,DEM jun,Demo,Lee Sin,,,,,,1
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,8,Red,mid,DEM mid,Demo,Sylas,,,,,,1
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,9,Red,bot,DEM bot,Demo,Ezreal,,,,,,1
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,10,Red,sup,DEM sup,Demo,Rakan,,,,,,1
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,200,Red,team,,Demo,,,,,,,1
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,1,Blue,top,OPP top,Opponent,Rumble,Aatrox,Kalista,,,,0
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,2,Blue,jng,OPP jun,Opponent,Vi,Aatrox,Kalista,,,,0
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,3,Blue,mid,OPP mid,Opponent,Azir,Aatrox,Kalista,,,,0
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,4,Blue,bot,OPP bot,Opponent,Jinx,Aatrox,Kalista,,,,0
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,5,Blue,sup,OPP sup,Opponent,Nautilus,Aatrox,Kalista,,,,0
+DEMO-015,complete,DEMO,2026,Fixture,2026-01-15,1,16.1,100,Blue,team,,Opponent,,Aatrox,Kalista,,,,0
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,1,Blue,top,DEM top,Demo,Aatrox,,,,,,1
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,2,Blue,jng,DEM jun,Demo,Vi,,,,,,1
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,3,Blue,mid,DEM mid,Demo,Azir,,,,,,1
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,4,Blue,bot,DEM bot,Demo,Varus,,,,,,1
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,5,Blue,sup,DEM sup,Demo,Rell,,,,,,1
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,100,Blue,team,,Demo,,,,,,,1
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,6,Red,top,OPP top,Opponent,Gnar,Orianna,Kalista,,,,0
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,7,Red,jng,OPP jun,Opponent,Maokai,Orianna,Kalista,,,,0
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,8,Red,mid,OPP mid,Opponent,Syndra,Orianna,Kalista,,,,0
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,9,Red,bot,OPP bot,Opponent,Kalista,Orianna,Kalista,,,,0
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,10,Red,sup,OPP sup,Opponent,Braum,Orianna,Kalista,,,,0
+DEMO-016,complete,DEMO,2026,Fixture,2026-01-16,1,16.1,200,Red,team,,Opponent,,Orianna,Kalista,,,,0
