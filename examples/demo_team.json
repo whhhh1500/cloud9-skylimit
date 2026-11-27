@@ -1,0 +1,11 @@
+{
+  "_note": "Fictional demo data (not GRID). Values = coach comfort x meta, 0-10.",
+  "pools": {
+    "top": {"Aatrox": 9, "Rumble": 8, "Gnar": 7, "Ksante": 7, "Renekton": 6, "Jax": 5, "Sion": 5},
+    "jungle": {"Vi": 9, "Xin Zhao": 8, "Sejuani": 7, "Maokai": 7, "Wukong": 6, "Lee Sin": 6},
+    "mid": {"Azir": 9, "Orianna": 9, "Taliyah": 7, "Sylas": 7, "Ahri": 6, "Galio": 6},
+    "bot": {"Kalista": 9, "Varus": 8, "Ezreal": 7, "Xayah": 7, "Jinx": 6, "Ashe": 6},
+    "support": {"Rell": 9, "Rakan": 8, "Nautilus": 7, "Braum": 6, "Alistar": 6, "Leona": 5}
+  },
+  "threats": {"Azir": 0.5, "Kalista": 0.6, "Vi": 0.3, "Rumble": 0.4, "Rell": 0.3}
+}

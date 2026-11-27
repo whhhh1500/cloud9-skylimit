@@ -1,0 +1,68 @@
+# Fearless Ledger
+
+**A series-level champion budget planner for League of Legends Fearless Draft.**
+Category 2 (LoL) entry for Cloud9 × JetBrains: Sky's The Limit 2026.
+
+## The problem
+
+Under Fearless Draft every champion played in a series is gone for the rest of that
+series. Coaches no longer prepare a handful of drilled comps; they have to decide
+*which comfort picks to spend in which game*, knowing games 4–5 may never happen
+and that the opponent will deny some of their best picks.
+
+Evidence that this is a real, current pain for pro staffs:
+
+- Coaches from five regions (Dot Esports): "from games four and five ... you always end up
+  improvising"; G2 analyst Rodrigo: "we have internal systems and software designed
+  specifically for this" — top teams build in-house tools, most teams do not have them.
+  https://dotesports.com/league-of-legends/news/coaches-from-five-regions-explain-how-fearless-draft-transformed-lol-esports
+- RFT.GG one-year review: "It's like a Rubik's cube you have to solve — what's left, what am I forced to play?";
+  coaches now "think in combinations ... that can be reassembled across games as the pool depletes".
+  https://rft.gg/news/fear-no-more-first-assessment-of-fearless-draft-after-a-full-year
+- r/PedroPeepos "BO5 Fearless draft strategy": spend priority picks early vs. save them for a Bo5 is an open question.
+  https://www.reddit.com/r/PedroPeepos/comments/1o2gya3/bo5_fearless_draft_strategy/
+- The hackathon brief itself asks for tools that "eliminate spreadsheet chaos" and a Fearless-aware draft organizer.
+
+## What it does (current MVP)
+
+- Takes each player's champion pool (comfort × meta value), the opponent's threat list
+  (probability a champion gets picked/banned away), series length and an estimated win rate.
+- Computes the probability each game is actually played (Bo3/Bo5, from the current score).
+- Solves the whole series at once as an assignment problem (game × role slots → champions,
+  each champion used at most once) with an exact linear-assignment solver (scipy `linear_sum_assignment`) — an exact optimum, not a heuristic.
+- Re-plans after every game with both teams' burned champions removed.
+- Compares against the "best pick now" greedy policy that single-draft recommenders follow.
+
+```bash
+pip install -r requirements.txt
+python -m fearless_ledger.cli examples/demo_team.json
+python -m fearless_ledger.cli examples/demo_team.json --next-game 3 --burned "Aatrox,Vi,Orianna,Varus,Rell,Azir"
+```
+
+On the bundled fictional demo the planner's expected series value is 144.7 vs. 135.1 for greedy
+under the same model: it holds contested picks (Azir, Kalista) instead of losing them, and
+spreads comfort picks across the games that are likely to be played.
+
+## How this differs from existing tools
+
+| Existing | What it does | Fearless Ledger |
+|---|---|---|
+| Last year's Cloud9 winners (Cloud9 Draft Assistant, Synapse, DraftOracle…) | recommend the best pick/ban *within one draft* | plans the *whole series*: which picks to spend in which game |
+| Fearless draft lobby simulators (e.g. drafter-style pick/ban boards) | enforce the rule, no planning | optimises allocation and re-plans after each game |
+| Team spreadsheets | manual tier lists walked top-down | exact optimiser + series-reach weighting + opponent denial |
+
+## Roadmap
+
+1. Web UI (WebStorm): drag-and-drop pools, live "pool burn-down" per role after each game.
+2. GRID data: estimate comfort from player match history and threats from opponent pick/ban rates.
+3. Synergy pairs (mid–jungle, bot duo) as bundle slots; side/first-pick awareness.
+4. Export a one-page pre-series plan for the coaching staff.
+
+## JetBrains tools
+
+Developed in PyCharm with JetBrains AI Assistant / Junie; `.idea` and `.junie` folders will be
+committed as usage evidence.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
