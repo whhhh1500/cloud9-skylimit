@@ -1,0 +1,582 @@
+[
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Team Liquid",
+    "Name": "Impact",
+    "Role": "Top",
+    "Champion": "K'Sante",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Team Liquid",
+    "Name": "UmTi",
+    "Role": "Jungle",
+    "Champion": "Maokai",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Team Liquid",
+    "Name": "Quid",
+    "Role": "Mid",
+    "Champion": "Viktor",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Team Liquid",
+    "Name": "Yeon",
+    "Role": "Bot",
+    "Champion": "Ezreal",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Team Liquid",
+    "Name": "CoreJJ",
+    "Role": "Support",
+    "Champion": "Braum",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Cloud9",
+    "Name": "Thanatos",
+    "Role": "Top",
+    "Champion": "Renekton",
+    "Side": 2
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Cloud9",
+    "Name": "Blaber",
+    "Role": "Jungle",
+    "Champion": "Nidalee",
+    "Side": 2
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Cloud9",
+    "Name": "APA",
+    "Role": "Mid",
+    "Champion": "Azir",
+    "Side": 2
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Cloud9",
+    "Name": "Zven",
+    "Role": "Bot",
+    "Champion": "Jinx",
+    "Side": 2
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_1",
+    "DateTime UTC": "2026-01-24 21:24:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Team Liquid",
+    "Team2": "Cloud9",
+    "Winner": 2,
+    "Team1Bans": [
+      "Ziggs",
+      "Jayce",
+      "Varus",
+      "Yunara",
+      "Alistar"
+    ],
+    "Team2Bans": [
+      "Malphite",
+      "Akali",
+      "Rumble",
+      "Nocturne",
+      "Nautilus"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 1,
+    "Team": "Cloud9",
+    "Name": "Vulcan",
+    "Role": "Support",
+    "Champion": "Bard",
+    "Side": 2
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Cloud9",
+    "Name": "Thanatos",
+    "Role": "Top",
+    "Champion": "Gnar",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Cloud9",
+    "Name": "Blaber",
+    "Role": "Jungle",
+    "Champion": "Nidalee",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Cloud9",
+    "Name": "APA",
+    "Role": "Mid",
+    "Champion": "Azir",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Cloud9",
+    "Name": "Zven",
+    "Role": "Bot",
+    "Champion": "Kai'Sa",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Cloud9",
+    "Name": "Vulcan",
+    "Role": "Support",
+    "Champion": "Rakan",
+    "Side": 1
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Team Liquid",
+    "Name": "Impact",
+    "Role": "Top",
+    "Champion": "Gwen",
+    "Side": 2
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Team Liquid",
+    "Name": "UmTi",
+    "Role": "Jungle",
+    "Champion": "Xin Zhao",
+    "Side": 2
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Team Liquid",
+    "Name": "Quid",
+    "Role": "Mid",
+    "Champion": "Syndra",
+    "Side": 2
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Team Liquid",
+    "Name": "Yeon",
+    "Role": "Bot",
+    "Champion": "Varus",
+    "Side": 2
+  },
+  {
+    "GameId": "LCS/2026 Season/Lock-In_Swiss Round 1_1_2",
+    "DateTime UTC": "2026-01-24 22:19:00",
+    "Tournament": "LCS 2026 Lock-In",
+    "Team1": "Cloud9",
+    "Team2": "Team Liquid",
+    "Winner": 1,
+    "Team1Bans": [
+      "Ryze",
+      "Jayce",
+      "Akali",
+      "Sylas",
+      "Ahri"
+    ],
+    "Team2Bans": [
+      "Ziggs",
+      "Malphite",
+      "Ambessa",
+      "Karma",
+      "Cassiopeia"
+    ],
+    "Patch": 26.02,
+    "N GameInMatch": 2,
+    "Team": "Team Liquid",
+    "Name": "CoreJJ",
+    "Role": "Support",
+    "Champion": "Braum",
+    "Side": 2
+  }
+]

@@ -16,10 +16,16 @@ def main(argv=None):
     ap.add_argument("--out", help="Write planner JSON here (default: stdout)")
     ap.add_argument("--from-grid", metavar="TEAM", help="Pull recent series from GRID (needs GRID_API_KEY)")
     ap.add_argument("--from-oe", metavar="CSV", help="Oracle's Elixir match-data CSV (local path; download at most once per day)")
+    ap.add_argument("--from-wiki", metavar="TEAM", help="Pull scoreboards from Leaguepedia Cargo (no API key, no Drive file)")
     ap.add_argument("--league", help="Filter OE rows to this league (e.g. LCS, LCK)")
     ap.add_argument("--year", help="Filter OE rows to this year")
     ap.add_argument("--split", help="Filter OE rows to this split (substring, e.g. Spring)")
+    ap.add_argument("--since", help="Keep games on or after this date (YYYY-MM-DD)")
+    ap.add_argument("--until", help="Keep games on or before this date (YYYY-MM-DD)")
+    ap.add_argument("--patch", help="Keep this patch only (exact or dotted prefix, e.g. 26.17)")
+    ap.add_argument("--tournament", help="With --from-wiki, substring filter on the tournament name")
     ap.add_argument("--list-teams", action="store_true", help="With --from-oe, list team names and game counts")
+    ap.add_argument("--list-tournaments", action="store_true", help="With --from-wiki, list tournament names and game counts")
     a = ap.parse_args(argv)
 
     if a.from_oe and a.list_teams:
@@ -28,30 +34,60 @@ def main(argv=None):
             print(f"{n:4d}  {name}")
         return 0
 
-    if not a.team and not a.from_grid:
-        ap.error("--team is required (or pass --from-grid TEAM / --list-teams)")
+    if a.from_wiki and a.list_tournaments:
+        from .wiki import list_tournaments
+        for name, n in list_tournaments(a.from_wiki, since=a.since, until=a.until):
+            print(f"{n:4d}  {name}")
+        return 0
+
+    if not a.team and not a.from_grid and not a.from_wiki:
+        ap.error("--team is required (or pass --from-grid TEAM / --from-wiki TEAM / --list-teams)")
         return 2
 
     if a.from_grid:
         from .grid_client import fetch_team_history
         blob = fetch_team_history(a.from_grid)
         a.team = a.from_grid
+    elif a.from_wiki:
+        from .wiki import load_wiki_team
+        a.team = a.from_wiki
+        blob = load_wiki_team(
+            a.team, since=a.since, until=a.until, tournament=a.tournament, patch=a.patch,
+        )
     elif a.from_oe:
         from .oracles import load_oe_csv
         if not a.team:
             ap.error("--team is required with --from-oe")
             return 2
-        blob = load_oe_csv(a.from_oe, team=a.team, league=a.league, year=a.year, split=a.split)
+        blob = load_oe_csv(
+            a.from_oe, team=a.team, league=a.league, year=a.year, split=a.split,
+            since=a.since, until=a.until, patch=a.patch,
+        )
     elif a.history:
         blob = json.loads(Path(a.history).read_text())
     else:
-        ap.error("give a history JSON file, --from-oe CSV, or --from-grid TEAM")
+        ap.error("give a history JSON file, --from-oe CSV, --from-wiki TEAM, or --from-grid TEAM")
         return 2
 
     res = estimate(blob, a.team)
     if a.from_oe:
         res["_note"] = (res.get("_note") or "") + " Source: Oracle's Elixir CSV " + str(a.from_oe) + "."
         res["source"] = "oracles-elixir"
+    if a.from_wiki:
+        res["_note"] = (res.get("_note") or "") + " Source: Leaguepedia Cargo for " + a.team + "."
+        res["source"] = "leaguepedia"
+    if a.since or a.until or a.patch or a.tournament:
+        window = []
+        if a.since:
+            window.append("since " + a.since)
+        if a.until:
+            window.append("until " + a.until)
+        if a.patch:
+            window.append("patch " + a.patch)
+        if a.tournament:
+            window.append("tournament " + a.tournament)
+        res["window"] = ", ".join(window)
+        res["_note"] = (res.get("_note") or "") + " Window: " + res["window"] + "."
     text = json.dumps(res, indent=2)
     if a.out:
         Path(a.out).write_text(text + "\n")

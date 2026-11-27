@@ -116,6 +116,32 @@ def _parse_rows(text: str) -> list[dict]:
     return rows
 
 
+def date_ok(value: str, since: str | None = None, until: str | None = None) -> bool:
+    """Compare ISO-like date prefixes (YYYY-MM-DD...). Empty dates fail a bound."""
+    if not since and not until:
+        return True
+    day = (value or "").strip()[:10]
+    if len(day) < 10:
+        return False
+    if since and day < since.strip()[:10]:
+        return False
+    if until and day > until.strip()[:10]:
+        return False
+    return True
+
+
+def patch_ok(value: str, patch: str | None = None) -> bool:
+    """Exact or prefix match ('26.1' keeps 26.1 and 26.14, not 26.2)."""
+    if not patch:
+        return True
+    v = (value or "").strip().lower()
+    p = patch.strip().lower().lstrip("v")
+    if not v:
+        return False
+    v = v.lstrip("v")
+    return v == p or v.startswith(p + ".")
+
+
 def load_oe_csv(
     path,
     *,
@@ -123,6 +149,9 @@ def load_oe_csv(
     league: str | None = None,
     year: str | None = None,
     split: str | None = None,
+    since: str | None = None,
+    until: str | None = None,
+    patch: str | None = None,
     complete_only: bool = False,
 ) -> dict:
     """Return a GRID-like {"series":[{"games":[...]}]} blob from an OE CSV."""
@@ -133,6 +162,9 @@ def load_oe_csv(
         league=league,
         year=year,
         split=split,
+        since=since,
+        until=until,
+        patch=patch,
         complete_only=complete_only,
         source=str(path),
     )
@@ -145,6 +177,9 @@ def load_oe_text(
     league: str | None = None,
     year: str | None = None,
     split: str | None = None,
+    since: str | None = None,
+    until: str | None = None,
+    patch: str | None = None,
     complete_only: bool = False,
     source: str = "memory",
 ) -> dict:
@@ -160,6 +195,10 @@ def load_oe_text(
     if split:
         needle = split.strip().lower()
         rows = [r for r in rows if needle in (r["split"] or "").strip().lower()]
+    if since or until:
+        rows = [r for r in rows if date_ok(r.get("date") or "", since, until)]
+    if patch:
+        rows = [r for r in rows if patch_ok(r.get("patch") or "", patch)]
     if team:
         needle = team.strip().lower()
         keep = {r["gameid"] for r in rows if (r["team"] or "").strip().lower() == needle}

@@ -39,7 +39,7 @@ Evidence that this is a real, current pain for pro staffs:
   pick) applies. Optional first-pick and counter-pick bonuses are added on the matching side.
 - Re-plans after every game with both teams' burned champions removed.
 - Compares against the "best pick now" greedy policy that single-draft recommenders follow.
-- Estimates those inputs from a GRID-like history dump, a live GRID pull (when `GRID_API_KEY` is set), or a public Oracle's Elixir match CSV — no vendor key required for the last path.
+- Estimates those inputs from a GRID-like history dump, a live GRID pull (when `GRID_API_KEY` is set), a public Oracle's Elixir match CSV, or a live Leaguepedia Cargo pull — the last two need no vendor key. Date / patch / tournament filters keep the estimate on the current split or patch, not the whole year.
 - Renders a one-page pre-series staff brief (why this pick, in this game, on this side; what is held and why).
 
 ```bash
@@ -57,6 +57,11 @@ python -m fearless_ledger.estimate examples/grid_history.json --team Demo --out 
 python -m fearless_ledger.estimate --from-oe examples/oe_history.csv --team Demo --out examples/oe_estimated_team.json
 python -m fearless_ledger.estimate --from-oe 2026_LoL_esports_match_data_from_OraclesElixir.csv --list-teams
 python -m fearless_ledger.cli examples/oe_estimated_team.json --sides alternate --brief examples/oe_brief.md
+# Drive often blocks cloud IPs; Leaguepedia Cargo pulls one team with no file:
+python -m fearless_ledger.estimate --from-wiki Cloud9 --list-tournaments
+python -m fearless_ledger.estimate --from-wiki Cloud9 --since 2026-08-01 --out examples/cloud9_estimated_team.json
+python -m fearless_ledger.cli examples/cloud9_estimated_team.json --sides alternate --brief examples/cloud9_brief.md
+# OE / wiki windows: --since / --until / --patch / --tournament
 ```
 
 On the bundled fictional demo, without synergies or sides, the planner's expected series value is 144.7 vs. 135.1 for greedy
@@ -69,7 +74,9 @@ With alternating sides (G1 blue) and the demo first-pick / counter-pick table, t
 only the ban half of the threat applies and a first-pick bonus is added; Jax and Ezreal are held
 for red (counter-pick) games. High-threat Kalista is still refused.
 
-The same planner, but fed pools / threats / synergies estimated from the bundled Oracle's Elixir-shaped fixture (`examples/oe_history.csv`, 16 games for Demo; numbers match the GRID-shaped dump), plans **117.8 vs. greedy 109.9 (+7.2%)** with alternating sides. G1 spends Aatrox / Vi / Sylas / Varus / Rell on blue (Sylas+Vi, Varus+Rell). The comfort scores here come from volume and win rate, not a hand-tuned tier list, so the absolute value is lower than the authored demo; the planner still beats "best pick now". Swap the fixture for a daily OE download and pass --team "Cloud9" (or any other side) to estimate from real games.
+The same planner, but fed pools / threats / synergies estimated from the bundled Oracle's Elixir-shaped fixture (`examples/oe_history.csv`, 16 games for Demo; numbers match the GRID-shaped dump), plans **117.8 vs. greedy 109.9 (+7.2%)** with alternating sides. G1 spends Aatrox / Vi / Sylas / Varus / Rell on blue (Sylas+Vi, Varus+Rell). The comfort scores here come from volume and win rate, not a hand-tuned tier list, so the absolute value is lower than the authored demo; the planner still beats "best pick now".
+
+For a real roster, `--from-wiki Cloud9` pulls Leaguepedia scoreboards (attribute [lol.fandom.com](https://lol.fandom.com/)) and the same estimator. A 2026 window from 1 August through Worlds Play-In (39 games, Leaguepedia) is saved in `examples/cloud9_estimated_team.json` / `examples/cloud9_brief.md`: **134.4 vs. greedy 117.5 (+14.4%)** with alternating sides. G1 on blue spends Rumble / Jarvan IV / Orianna / Ezreal / Karma (Orianna+Jarvan IV, Ezreal+Karma); Kalista+Renata Glasc is held for a later blue game. Alternatively, point `--from-oe` at a local daily OE CSV (fetch at most once per day; do not commit the 70+ MB file). Both accept `--since` / `--until` / `--patch` so late-split form is not diluted by Lock-In games.
 
 ## Web UI (no install)
 
@@ -101,7 +108,7 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 
 ## Roadmap
 
-2. ~~GRID data: estimate comfort / threats / pair rates from match history.~~ Done as `fearless_ledger.estimate` over a GRID Series State-like dump (`examples/grid_history.json`). Live pull with `GRID_API_KEY` via `grid_client`. Public Oracle's Elixir CSVs are supported too (`--from-oe`, `examples/oe_history.csv`) so a coach can get the same estimates without a GRID key.
+2. ~~GRID data: estimate comfort / threats / pair rates from match history.~~ Done as `fearless_ledger.estimate` over a GRID Series State-like dump (`examples/grid_history.json`). Live pull with `GRID_API_KEY` via `grid_client`. Public Oracle's Elixir CSVs (`--from-oe`) and Leaguepedia Cargo (`--from-wiki`, no Drive file) feed the same estimator; `--since` / `--until` / `--patch` / `--tournament` narrow the window.
 3. ~~Side / first-pick awareness.~~ Done (blue/red availability + first-pick/counter bonuses, Python and browser). Next: tighter synergy when a live GRID pull gives real pair rates.
 4. ~~Export a one-page pre-series plan for the coaching staff.~~ Done as `fearless_ledger.brief`
    (CLI `--brief`, `examples/demo_brief.md`, and the Web UI staff-brief panel / print).
