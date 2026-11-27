@@ -1,0 +1,127 @@
+// Fearless Ledger web UI. No build step, no network: open index.html.
+(function () {
+  "use strict";
+  const FL = window.FearlessLedger, ROLES = FL.ROLES;
+  const DEMO = {
+    pools: {
+      top: { Aatrox: 9, Rumble: 8, Gnar: 7, Ksante: 7, Renekton: 6, Jax: 5, Sion: 5 },
+      jungle: { Vi: 9, "Xin Zhao": 8, Sejuani: 7, Maokai: 7, Wukong: 6, "Lee Sin": 6 },
+      mid: { Azir: 9, Orianna: 9, Taliyah: 7, Sylas: 7, Ahri: 6, Galio: 6 },
+      bot: { Kalista: 9, Varus: 8, Ezreal: 7, Xayah: 7, Jinx: 6, Ashe: 6 },
+      support: { Rell: 9, Rakan: 8, Nautilus: 7, Braum: 6, Alistar: 6, Leona: 5 }
+    },
+    threats: { Azir: 0.5, Kalista: 0.6, Vi: 0.3, Rumble: 0.4, Rell: 0.3 }
+  };
+  const KEY = "fearless-ledger-v1";
+  const $ = id => document.getElementById(id);
+  let S = load() || fresh(DEMO);
+
+  function fresh(d) { return { pools: structuredClone(d.pools), threats: structuredClone(d.threats || {}), bestOf: 5, pWin: 0.5, score: [0, 0], burned: [] }; }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fmt = x => (Math.round(x * 10) / 10).toFixed(1);
+
+  function opts() {
+    return { bestOf: S.bestOf, pWin: S.pWin, threats: S.threats, used: S.burned, startGame: S.score[0] + S.score[1] + 1, score: S.score };
+  }
+  function seriesOver() { const need = Math.floor(S.bestOf / 2) + 1; return S.score[0] >= need || S.score[1] >= need; }
+
+  // "Best pick now" policy for the remaining games, scored with the same model.
+  function greedyRemaining(o) {
+    const used = new Set(o.used), plan = {};
+    for (let g = o.startGame; g <= o.bestOf; g++) {
+      plan[g] = {};
+      for (const r of ROLES) {
+        let best = null;
+        for (const [c, v] of Object.entries(S.pools[r] || {})) if (!used.has(c) && (!best || v > best[0] || (v === best[0] && c > best[1]))) best = [v, c];
+        if (best) { used.add(best[1]); plan[g][r] = { champion: best[1], value: best[0] }; }
+      }
+    }
+    return FL.evaluatePlan(plan, S.pools, o);
+  }
+
+  function toggleBurn(c) {
+    const i = S.burned.indexOf(c);
+    if (i >= 0) S.burned.splice(i, 1); else S.burned.push(c);
+    render();
+  }
+
+  function render() {
+    save();
+    $("bestOf").value = S.bestOf; $("pWin").value = S.pWin;
+    $("scoreUs").value = S.score[0]; $("scoreThem").value = S.score[1];
+    const o = opts(), over = seriesOver();
+    $("nextGame").textContent = over ? "Series finished" : "Next: game " + o.startGame;
+    const res = over ? { plan: {}, reach: {}, expectedValue: 0 } : FL.planSeries(S.pools, o);
+    const greedy = over ? 0 : greedyRemaining(o);
+    const planned = new Set();
+    for (const g in res.plan) for (const r in res.plan[g]) planned.add(res.plan[g][r].champion);
+
+    $("summary").innerHTML = over ? "" :
+      '<div class="card">Planned series value<b>' + fmt(res.expectedValue) + '</b></div>' +
+      '<div class="card">"Best pick now" greedy<b>' + fmt(greedy) + '</b></div>' +
+      '<div class="card">Gain from planning<b>' + (greedy > 0 ? "+" + fmt((res.expectedValue / greedy - 1) * 100) + "%" : "–") + '</b></div>' +
+      '<div class="card">Burned champions<b>' + S.burned.length + '</b></div>';
+
+    let t = '<table><tr><th>Game</th>' + ROLES.map(r => "<th>" + r + "</th>").join("") + "</tr>";
+    for (let g = 1; g <= S.bestOf; g++) {
+      if (g < o.startGame) { t += '<tr class="done"><td>G' + g + '</td><td colspan="5">played</td></tr>'; continue; }
+      const row = res.plan[g] || {};
+      t += "<tr><td>G" + g + ' <span class="reach">' + (res.reach[g] !== undefined ? Math.round(res.reach[g] * 100) + "% played" : "") + "</span></td>";
+      for (const r of ROLES) {
+        const p = row[r];
+        t += "<td>" + (p ? '<span class="chip planned" data-c="' + esc(p.champion) + '">' + esc(p.champion) + " <small>" + p.value + "</small></span>" : "—") + "</td>";
+      }
+      t += "</tr>";
+    }
+    $("plan").innerHTML = t + "</table>";
+
+    let bd = "";
+    for (const r of ROLES) {
+      const pool = Object.keys(S.pools[r] || {}), n = pool.length || 1;
+      const b = pool.filter(c => S.burned.includes(c)).length, p = pool.filter(c => planned.has(c) && !S.burned.includes(c)).length;
+      const f = pool.length - b - p;
+      bd += '<div class="bd"><span>' + r + '</span><div class="bar"><i class="b" style="width:' + (b / n * 100) + '%"></i><i class="p" style="width:' + (p / n * 100) + '%"></i><i class="f" style="width:' + (f / n * 100) + '%"></i></div><span>' + b + " burned · " + p + " planned · " + f + " spare</span></div>";
+    }
+    $("burndown").innerHTML = bd;
+
+    let pl = "";
+    for (const r of ROLES) {
+      const entries = Object.entries(S.pools[r] || {}).sort((a, b) => b[1] - a[1]);
+      pl += "<div><b>" + r + "</b> " + entries.map(([c, v]) => '<span class="chip' + (S.burned.includes(c) ? " burned" : planned.has(c) ? " planned" : "") + '" data-c="' + esc(c) + '">' + esc(c) + " <small>" + v + "</small></span>").join("") + "</div>";
+    }
+    $("pools").innerHTML = pl;
+    $("threats").innerHTML = Object.entries(S.threats).sort((a, b) => b[1] - a[1]).map(([c, p]) => '<span class="chip' + (S.burned.includes(c) ? " burned" : "") + '" data-c="' + esc(c) + '">' + esc(c) + " <small>" + Math.round(p * 100) + "%</small></span>").join("") || '<span class="hint">none</span>';
+    if (document.activeElement !== $("json")) $("json").value = JSON.stringify({ pools: S.pools, threats: S.threats }, null, 1);
+  }
+
+  function exportMd() {
+    const o = opts(), res = FL.planSeries(S.pools, o);
+    let md = "# Fearless Ledger plan\n\nSeries Bo" + S.bestOf + ", score " + S.score.join("-") + ", est. win rate " + S.pWin + "\n\n";
+    md += "Burned: " + (S.burned.join(", ") || "none") + "\n\n| Game | P(played) | " + ROLES.join(" | ") + " |\n|---|---|" + ROLES.map(() => "---").join("|") + "|\n";
+    for (const g in res.plan) md += "| G" + g + " | " + Math.round(res.reach[g] * 100) + "% | " + ROLES.map(r => res.plan[g][r] ? res.plan[g][r].champion : "—").join(" | ") + " |\n";
+    md += "\nExpected series value " + fmt(res.expectedValue) + " vs greedy " + fmt(greedyRemaining(o)) + "\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
+    a.download = "fearless-plan-G" + o.startGame + ".md"; a.click();
+  }
+
+  document.addEventListener("click", e => { const c = e.target.closest(".chip[data-c]"); if (c) toggleBurn(c.dataset.c); });
+  $("bestOf").onchange = e => { S.bestOf = Number(e.target.value); const m = Math.floor(S.bestOf / 2); S.score = S.score.map(x => Math.min(x, m + 1)); render(); };
+  $("pWin").onchange = e => { S.pWin = Math.min(0.95, Math.max(0.05, Number(e.target.value) || 0.5)); render(); };
+  $("scoreUs").onchange = e => { S.score[0] = Math.max(0, Number(e.target.value) || 0); render(); };
+  $("scoreThem").onchange = e => { S.score[1] = Math.max(0, Number(e.target.value) || 0); render(); };
+  $("reset").onclick = () => { S.score = [0, 0]; S.burned = []; render(); };
+  $("loadDemo").onclick = () => { S = fresh(DEMO); render(); };
+  $("exportPlan").onclick = exportMd;
+  $("applyJson").onclick = () => {
+    try {
+      const d = JSON.parse($("json").value);
+      if (!d.pools || typeof d.pools !== "object") throw new Error("missing 'pools'");
+      for (const r of Object.keys(d.pools)) if (!ROLES.includes(r)) throw new Error("unknown role: " + r);
+      S.pools = d.pools; S.threats = d.threats || {}; $("jsonErr").textContent = ""; render();
+    } catch (err) { $("jsonErr").textContent = err.message; }
+  };
+  render();
+})();

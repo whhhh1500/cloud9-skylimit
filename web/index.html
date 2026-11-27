@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fearless Ledger — series champion budget planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Fearless Ledger</h1>
+  <p class="sub">Plan which comfort picks to spend in which game of a Fearless Draft series. Exact optimiser, re-plans after every game. Runs fully in your browser.</p>
+</header>
+<main>
+  <section id="controls">
+    <label>Series <select id="bestOf"><option value="3">Bo3</option><option value="5" selected>Bo5</option></select></label>
+    <label>Est. win rate <input id="pWin" type="number" min="0.05" max="0.95" step="0.05" value="0.5"></label>
+    <label>Score <input id="scoreUs" type="number" min="0" max="2" value="0"> – <input id="scoreThem" type="number" min="0" max="2" value="0"></label>
+    <span id="nextGame"></span>
+    <button id="reset">Reset series</button>
+    <button id="loadDemo">Load demo</button>
+    <button id="exportPlan">Export plan (.md)</button>
+  </section>
+
+  <section id="summary"></section>
+
+  <section>
+    <h2>Series plan</h2>
+    <p class="hint">Click a champion in the plan or in the pools to mark it <b>burned</b> (played by either team). Then set the score and the plan re-solves for the remaining games.</p>
+    <div id="plan"></div>
+  </section>
+
+  <section>
+    <h2>Pool burn-down</h2>
+    <div id="burndown"></div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Champion pools <small>(role → champion: comfort × meta, 0–10)</small></h2>
+      <div id="pools"></div>
+    </div>
+    <div>
+      <h2>Opponent threat <small>(P picked/banned away per game)</small></h2>
+      <div id="threats"></div>
+      <h2>Edit data as JSON</h2>
+      <textarea id="json" rows="14" spellcheck="false"></textarea>
+      <button id="applyJson">Apply JSON</button> <span id="jsonErr" class="err"></span>
+    </div>
+  </section>
+</main>
+<footer>Fictional demo data. Model: weight = P(game played) × P(still open) × value; each champion used at most once in the series; solved exactly as a linear assignment (Hungarian algorithm).</footer>
+<div id="fatal" class="err"></div>
+<script>window.addEventListener("error",function(e){document.getElementById("fatal").textContent="Error: "+e.message+" ("+(e.filename||"")+":"+e.lineno+")";});</script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

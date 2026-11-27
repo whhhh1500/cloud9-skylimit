@@ -43,6 +43,21 @@ On the bundled fictional demo the planner's expected series value is 144.7 vs. 1
 under the same model: it holds contested picks (Azir, Kalista) instead of losing them, and
 spreads comfort picks across the games that are likely to be played.
 
+## Web UI (no install)
+
+`web/` is a dependency-free single page: `cd web && python3 -m http.server` and open
+http://localhost:8000 (or just open `web/index.html`). It runs the same exact optimiser in the
+browser (Hungarian algorithm in `web/planner.js`, checked against the Python/scipy solver on 40
+random series in `tests/test_web_parity.py`).
+
+- Series plan table: every remaining game × role, with the probability each game is played.
+- Click any champion to mark it burned; set the score and the plan re-solves for the rest of the series.
+- Pool burn-down per role: burned / planned / spare picks.
+- Planned value vs. "best pick now" greedy, live.
+- Edit pools and threats as JSON; export the current plan as Markdown for the staff.
+
+![Web UI after game 1](docs/web_ui.png)
+
 ## How this differs from existing tools
 
 | Existing | What it does | Fearless Ledger |
@@ -53,7 +68,6 @@ spreads comfort picks across the games that are likely to be played.
 
 ## Roadmap
 
-1. Web UI (WebStorm): drag-and-drop pools, live "pool burn-down" per role after each game.
 2. GRID data: estimate comfort from player match history and threats from opponent pick/ban rates.
 3. Synergy pairs (mid–jungle, bot duo) as bundle slots; side/first-pick awareness.
 4. Export a one-page pre-series plan for the coaching staff.

@@ -1,0 +1,21 @@
+:root{--bg:#0f1419;--panel:#182029;--ink:#e6edf3;--mute:#8b98a5;--acc:#2fa4ff;--burn:#ff5d5d;--ok:#3ccf91}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:18px 24px;border-bottom:1px solid #263240}h1{margin:0;font-size:22px}.sub{margin:4px 0 0;color:var(--mute)}
+main{padding:16px 24px;max-width:1200px}section{margin-bottom:22px}h2{font-size:16px;margin:10px 0}h2 small{color:var(--mute);font-weight:400}
+#controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--panel);padding:10px 12px;border-radius:8px}
+input,select,textarea,button{background:#0b1016;color:var(--ink);border:1px solid #2b3846;border-radius:6px;padding:4px 6px;font:inherit}
+input[type=number]{width:60px}button{cursor:pointer}button:hover{border-color:var(--acc)}
+textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px}
+table{border-collapse:collapse;width:100%;background:var(--panel);border-radius:8px;overflow:hidden}
+th,td{padding:6px 8px;border-bottom:1px solid #263240;text-align:left}th{color:var(--mute);font-weight:500}
+.chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:12px;background:#22303e;cursor:pointer;user-select:none}
+.chip.burned{background:transparent;color:var(--burn);text-decoration:line-through;border:1px dashed var(--burn)}
+.chip.planned{outline:1px solid var(--acc)}.chip small{color:var(--mute)}
+.done td{opacity:.45}.reach{color:var(--mute);font-size:12px}
+.bar{height:10px;background:#22303e;border-radius:5px;overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.bar .b{background:var(--burn)}.bar .p{background:var(--acc)}.bar .f{background:var(--ok)}
+.bd{display:grid;grid-template-columns:80px 1fr 170px;gap:8px;align-items:center;margin:4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.err{color:var(--burn)}.hint{color:var(--mute);margin:0 0 8px}#summary{display:flex;gap:16px;flex-wrap:wrap}
+.card{background:var(--panel);padding:10px 14px;border-radius:8px;min-width:170px}.card b{font-size:20px;display:block}
+footer{padding:16px 24px;color:var(--mute);font-size:12px}
