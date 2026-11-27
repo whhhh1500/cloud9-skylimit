@@ -1,7 +1,7 @@
 // Fearless Ledger web UI. No build step, no network: open index.html.
 (function () {
   "use strict";
-  const FL = window.FearlessLedger, ROLES = FL.ROLES;
+  const FL = window.FearlessLedger, FB = window.FearlessBrief, ROLES = FL.ROLES;
   const DEMO = {
     pools: {
       top: { Aatrox: 9, Rumble: 8, Gnar: 7, Ksante: 7, Renekton: 6, Jax: 5, Sion: 5 },
@@ -110,6 +110,13 @@
     }
     $("burndown").innerHTML = bd;
 
+    if ($("staffBrief") && FB && !over) {
+      const brief = FB.buildBrief(S.pools, o);
+      $("staffBrief").textContent = FB.renderMarkdown(brief);
+    } else if ($("staffBrief")) {
+      $("staffBrief").textContent = over ? "Series finished." : "";
+    }
+
     let pl = "";
     for (const r of ROLES) {
       const entries = Object.entries(S.pools[r] || {}).sort((a, b) => b[1] - a[1]);
@@ -133,22 +140,11 @@
   }
 
   function exportMd() {
-    const o = opts(), res = FL.planSeries(S.pools, o);
-    let md = "# Fearless Ledger plan\n\nSeries Bo" + S.bestOf + ", score " + S.score.join("-") + ", est. win rate " + S.pWin;
-    if (S.sides) md += ", sides " + S.sides;
-    md += "\n\n";
-    md += "Burned: " + (S.burned.join(", ") || "none") + "\n\n| Game | Side | P(played) | " + ROLES.join(" | ") + " | Combos |\n|---|---|---|" + ROLES.map(() => "---").join("|") + "|---|\n";
-    const hitAt = {};
-    for (const h of (res.synergies || [])) hitAt[h.game + ":" + h.roles] = h;
-    for (const g in res.plan) {
-      const combos = ["mid+jungle","bot+support"].map(k => hitAt[g+":"+k]).filter(Boolean).map(h => h.pair + " +" + h.bonus).join("; ");
-      const side = (res.sides && res.sides[g]) || "—";
-      md += "| G" + g + " | " + side + " | " + Math.round(res.reach[g] * 100) + "% | " + ROLES.map(r => res.plan[g][r] ? res.plan[g][r].champion : "—").join(" | ") + " | " + (combos || "—") + " |\n";
-    }
-    md += "\nExpected series value " + fmt(res.expectedValue) + " vs greedy " + fmt(greedyRemaining(o)) + "\n";
+    const o = opts();
+    const md = FB.renderMarkdown(FB.buildBrief(S.pools, o));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
-    a.download = "fearless-plan-G" + o.startGame + ".md"; a.click();
+    a.download = "fearless-brief-G" + o.startGame + ".md"; a.click();
   }
 
   document.addEventListener("click", e => { const c = e.target.closest(".chip[data-c]"); if (c) toggleBurn(c.dataset.c); });
@@ -160,6 +156,7 @@
   $("reset").onclick = () => { S.score = [0, 0]; S.burned = []; render(); };
   $("loadDemo").onclick = () => { S = fresh(DEMO); render(); };
   $("exportPlan").onclick = exportMd;
+  if ($("printBrief")) $("printBrief").onclick = () => window.print();
   $("applyJson").onclick = () => {
     try {
       const d = JSON.parse($("json").value);

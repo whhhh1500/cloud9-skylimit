@@ -20,10 +20,17 @@
     <span id="nextGame"></span>
     <button id="reset">Reset series</button>
     <button id="loadDemo">Load demo</button>
-    <button id="exportPlan">Export plan (.md)</button>
+    <button id="exportPlan">Export staff brief (.md)</button>
+    <button id="printBrief">Print brief</button>
   </section>
 
   <section id="summary"></section>
+
+  <section id="staffBriefWrap">
+    <h2>Staff brief <small>(one page, for the booth)</small></h2>
+    <p class="hint">This is the pre-series handout: why each pick is spent in that game, what is deliberately held, and leftover comfort if a planned pick is denied. Re-plan after every game; do not improvise off the page.</p>
+    <pre id="staffBrief" class="brief"></pre>
+  </section>
 
   <section>
     <h2>Series plan</h2>
@@ -58,6 +65,7 @@
 <div id="fatal" class="err"></div>
 <script>window.addEventListener("error",function(e){document.getElementById("fatal").textContent="Error: "+e.message+" ("+(e.filename||"")+":"+e.lineno+")";});</script>
 <script src="planner.js"></script>
+<script src="brief.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -39,11 +39,13 @@ Evidence that this is a real, current pain for pro staffs:
   pick) applies. Optional first-pick and counter-pick bonuses are added on the matching side.
 - Re-plans after every game with both teams' burned champions removed.
 - Compares against the "best pick now" greedy policy that single-draft recommenders follow.
+- Renders a one-page pre-series staff brief (why this pick, in this game, on this side; what is held and why).
 
 ```bash
 pip install -r requirements.txt
 python -m fearless_ledger.cli examples/demo_team.json
 python -m fearless_ledger.cli examples/demo_team.json --sides alternate
+python -m fearless_ledger.cli examples/demo_team.json --sides alternate --brief examples/demo_brief.md
 python -m fearless_ledger.cli examples/demo_team.json --next-game 3 --burned "Aatrox,Vi,Orianna,Varus,Rell,Azir"
 # Optional: estimate pools / threats / synergies from a GRID-like history dump
 python -m fearless_ledger.estimate examples/grid_history.json --team Demo --out examples/estimated_team.json
@@ -74,7 +76,10 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 - Planned value vs. "best pick now" greedy, live, including synergy bonuses.
 - Synergy pairs shown on the plan and editable in the JSON.
 - Side of each game (Blue / Red), with first-pick and counter-pick bonuses, also editable in the JSON.
-- Edit pools, threats, synergies, sides and side prefs as JSON; export the current plan as Markdown for the staff.
+- One-page **staff brief**: game-by-game picks with reasons (combo, first-pick / counter, contested),
+  champions deliberately held, where the plan disagrees with "best pick now", leftover comfort, and late-series risks.
+  Export as Markdown or print the page. If a planned pick is denied, mark it burned and re-plan.
+- Edit pools, threats, synergies, sides and side prefs as JSON.
 
 ![Web UI after game 1](docs/web_ui.png)
 
@@ -90,7 +95,8 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 
 2. ~~GRID data: estimate comfort / threats / pair rates from match history.~~ Done as `fearless_ledger.estimate` over a GRID Series State-like dump (`examples/grid_history.json`). Hook up a live pull with `GRID_API_KEY` via `grid_client`.
 3. ~~Side / first-pick awareness.~~ Done (blue/red availability + first-pick/counter bonuses, Python and browser). Next: tighter synergy when a live GRID pull gives real pair rates.
-4. Export a one-page pre-series plan for the coaching staff.
+4. ~~Export a one-page pre-series plan for the coaching staff.~~ Done as `fearless_ledger.brief`
+   (CLI `--brief`, `examples/demo_brief.md`, and the Web UI staff-brief panel / print).
 
 ## JetBrains tools
 
