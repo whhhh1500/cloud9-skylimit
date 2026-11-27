@@ -32,3 +32,11 @@ pre.brief { white-space: pre-wrap; background: #111; color: #eee; padding: 1rem 
   h2 small { font-weight: normal; color: #444; }
   body { margin: 0.4in; }
 }
+
+#bans .ban { display:inline-block; padding:6px 10px; margin:3px; border-radius:8px; background:var(--panel); border:1px solid #2b3846; vertical-align:top; }
+#bans .ban b { display:block; }
+#bans .ban .kind { font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--acc); }
+#bans .ban .why { color:var(--mute); font-size:12px; max-width:260px; display:block; }
+#bans .ban.protect { border-color: var(--acc); }
+#bans .empty { color:var(--mute); }
+@media print { #bansWrap { display: none !important; } }

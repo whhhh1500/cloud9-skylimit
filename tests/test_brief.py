@@ -45,6 +45,9 @@ def test_demo_markdown_shape():
     assert "**Kalista** (bot, comfort 9, threat 60%)" in md
     assert "Leftover pool" in md and "Vi 9" in md
     assert "Do not improvise off this page." in md
+    assert "## Bans for game 1 — blue" in md
+    assert "**Kalista** (bot, spare)" in md and "**Vi** (jungle, spare)" in md
+    assert "opponent pick risk this game 30%" in md
 
 
 def test_js_brief_matches_python():

@@ -41,6 +41,7 @@ Evidence that this is a real, current pain for pro staffs:
 - Compares against the "best pick now" greedy policy that single-draft recommenders follow.
 - Estimates those inputs from a GRID-like history dump, a live GRID pull (when `GRID_API_KEY` is set), a public Oracle's Elixir match CSV, or a live Leaguepedia Cargo pull — the last two need no vendor key. Date / patch / tournament filters keep the estimate on the current split or patch, not the whole year.
 - Renders a one-page pre-series staff brief (why this pick, in this game, on this side; what is held and why).
+- **Fearless ban recommendations** for the next game: because a ban does not burn a champion for later games but an opponent *pick* would, the planner names up to five bans that protect a later planned pick or a high-value spare. Never bans a champion planned for the current game. On our red (opponent first pick) the full threat is used; on our blue only the pick share of the threat applies.
 
 ```bash
 pip install -r requirements.txt
@@ -76,7 +77,7 @@ for red (counter-pick) games. High-threat Kalista is still refused.
 
 The same planner, but fed pools / threats / synergies estimated from the bundled Oracle's Elixir-shaped fixture (`examples/oe_history.csv`, 16 games for Demo; numbers match the GRID-shaped dump), plans **117.8 vs. greedy 109.9 (+7.2%)** with alternating sides. G1 spends Aatrox / Vi / Sylas / Varus / Rell on blue (Sylas+Vi, Varus+Rell). The comfort scores here come from volume and win rate, not a hand-tuned tier list, so the absolute value is lower than the authored demo; the planner still beats "best pick now".
 
-For a real roster, `--from-wiki Cloud9` pulls Leaguepedia scoreboards (attribute [lol.fandom.com](https://lol.fandom.com/)) and the same estimator. A 2026 window from 1 August through Worlds Play-In (39 games, Leaguepedia) is saved in `examples/cloud9_estimated_team.json` / `examples/cloud9_brief.md`: **134.4 vs. greedy 117.5 (+14.4%)** with alternating sides. G1 on blue spends Rumble / Jarvan IV / Orianna / Ezreal / Karma (Orianna+Jarvan IV, Ezreal+Karma); Kalista+Renata Glasc is held for a later blue game. Alternatively, point `--from-oe` at a local daily OE CSV (fetch at most once per day; do not commit the 70+ MB file). Both accept `--since` / `--until` / `--patch` so late-split form is not diluted by Lock-In games.
+For a real roster, `--from-wiki Cloud9` pulls Leaguepedia scoreboards (attribute [lol.fandom.com](https://lol.fandom.com/)) and the same estimator. A 2026 window from 1 August through Worlds Play-In (39 games, Leaguepedia) is saved in `examples/cloud9_estimated_team.json` / `examples/cloud9_brief.md`: **134.4 vs. greedy 117.5 (+14.4%)** with alternating sides. G1 on blue spends Rumble / Jarvan IV / Orianna / Ezreal / Karma (Orianna+Jarvan IV, Ezreal+Karma); Kalista+Renata Glasc is held for a later blue game. Suggested G1 bans on that estimate: Gnar (protect for G3), Vi and Nocturne (high-threat jungle spares), Syndra (protect for G3), Sylas (protect for G2). Alternatively, point `--from-oe` at a local daily OE CSV (fetch at most once per day; do not commit the 70+ MB file). Both accept `--since` / `--until` / `--patch` so late-split form is not diluted by Lock-In games.
 
 ## Web UI (no install)
 
@@ -92,8 +93,10 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 - Synergy pairs shown on the plan and editable in the JSON.
 - Side of each game (Blue / Red), with first-pick and counter-pick bonuses, also editable in the JSON.
 - One-page **staff brief**: game-by-game picks with reasons (combo, first-pick / counter, contested),
-  champions deliberately held, where the plan disagrees with "best pick now", leftover comfort, and late-series risks.
+  champions deliberately held, recommended bans for the next game, where the plan disagrees with "best pick now", leftover comfort, and late-series risks.
   Export as Markdown or print the page. If a planned pick is denied, mark it burned and re-plan.
+- **Load Cloud9 (2026 late split)** bakes the Leaguepedia estimate into the page (no network). **Load demo** returns to the fictional roster.
+- **Bans for the next game**: a panel lists protect vs spare recommendations with reasons; it updates when you burn a champion or change the score / side.
 - Edit pools, threats, synergies, sides and side prefs as JSON.
 
 ![Web UI after game 1](docs/web_ui.png)
@@ -102,7 +105,7 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 
 | Existing | What it does | Fearless Ledger |
 |---|---|---|
-| Last year's Cloud9 winners (Cloud9 Draft Assistant, Synapse, DraftOracle…) | recommend the best pick/ban *within one draft* | plans the *whole series*: which picks to spend in which game |
+| Last year's Cloud9 winners (Cloud9 Draft Assistant, Synapse, DraftOracle…) | recommend the best pick/ban *within one draft* | plans the *whole series*: which picks to spend in which game, and which champions to ban this game so a later pick is not burned |
 | Fearless draft lobby simulators (e.g. drafter-style pick/ban boards) | enforce the rule, no planning | optimises allocation and re-plans after each game |
 | Team spreadsheets | manual tier lists walked top-down | exact optimiser + series-reach weighting + opponent denial + synergy pairs + side / first-pick |
 
@@ -112,11 +115,16 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 3. ~~Side / first-pick awareness.~~ Done (blue/red availability + first-pick/counter bonuses, Python and browser). Next: tighter synergy when a live GRID pull gives real pair rates.
 4. ~~Export a one-page pre-series plan for the coaching staff.~~ Done as `fearless_ledger.brief`
    (CLI `--brief`, `examples/demo_brief.md`, and the Web UI staff-brief panel / print).
+5. ~~Fearless ban recommendations for the next game.~~ Done as `fearless_ledger.planner.suggest_bans`
+   (Python and browser; included in the staff brief and the Web UI ban panel). Protects later planned
+   picks and high-value spares; never bans the current game's planned champions.
 
 ## JetBrains tools
 
-Developed in PyCharm with JetBrains AI Assistant / Junie; `.idea` and `.junie` folders will be
-committed as usage evidence.
+A JetBrains IDE (PyCharm) and Junie workflow will be added as submission evidence once the All
+Products Pack trial code arrives (expected within five business days of the 2026-11-27 registration).
+`.idea` and `.junie` folders will be committed then. Until then the project is developed as a
+plain Python package plus a static `web/` page.
 
 ## License
 

@@ -7,6 +7,13 @@ Burned: none
 
 If a planned pick is denied, mark it burned and re-plan. Do not improvise off this page.
 
+## Bans for game 1 — blue
+
+Fearless bans do not burn a champion for later games; an opponent pick would. Ban these so a held pick stays available.
+
+- **Kalista** (bot, spare) — spare bot comfort 9; threat 60%; opponent pick risk this game 30%
+- **Vi** (jungle, spare) — spare jungle comfort 9; threat 30%; opponent pick risk this game 15%
+
 ## Game plan
 
 ### Game 1 — blue · 100% played

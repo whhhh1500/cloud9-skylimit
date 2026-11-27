@@ -25,12 +25,13 @@
   const $ = id => document.getElementById(id);
   let S = load() || fresh(DEMO);
 
-  function fresh(d) {
+  function fresh(d, source) {
     return { pools: structuredClone(d.pools), threats: structuredClone(d.threats || {}),
              synergies: structuredClone(d.synergies || {}),
              sides: d.sides || "alternate",
              side_prefs: structuredClone(d.side_prefs || { first_pick: {}, counter: {} }),
-             bestOf: 5, pWin: 0.5, score: [0, 0], burned: [] };
+             bestOf: 5, pWin: 0.5, score: [0, 0], burned: [],
+             source: source || d.source || "demo" };
   }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } }
@@ -117,6 +118,29 @@
       $("staffBrief").textContent = over ? "Series finished." : "";
     }
 
+    if ($("bans")) {
+      if (over || !FL.suggestBans) {
+        $("bans").innerHTML = over ? '<span class="empty">Series finished.</span>' : "";
+      } else {
+        const bans = FL.suggestBans(S.pools, o);
+        if (!bans.length) {
+          $("bans").innerHTML = '<span class="empty">No ban recommendations (no remaining pick-threat on held or spare champions).</span>';
+        } else {
+          $("bans").innerHTML = bans.map(b => {
+            const extra = (b.kind === "protect" && b.game) ? " · G" + b.game : "";
+            return '<div class="ban ' + b.kind + '"><span class="kind">' + esc(b.kind) + extra
+              + '</span><b>' + esc(b.champion) + '</b><span class="why">' + esc(b.reason) + "</span></div>";
+          }).join("");
+        }
+      }
+    }
+    if ($("footNote")) {
+      const model = " Model: weight = P(game played) × P(still open | side) × (value + side bonus). On blue only the ban half of a threat applies (you can first-pick after bans); on red the full threat applies. Each champion used at most once; solved exactly.";
+      $("footNote").textContent = (S.source === "cloud9"
+        ? "Cloud9 late-2026 estimate from Leaguepedia Cargo (39 games since 2026-08-01)."
+        : "Fictional demo data.") + model;
+    }
+
     let pl = "";
     for (const r of ROLES) {
       const entries = Object.entries(S.pools[r] || {}).sort((a, b) => b[1] - a[1]);
@@ -154,7 +178,13 @@
   $("scoreThem").onchange = e => { S.score[1] = Math.max(0, Number(e.target.value) || 0); render(); };
   if ($("sides")) $("sides").onchange = e => { S.sides = e.target.value; render(); };
   $("reset").onclick = () => { S.score = [0, 0]; S.burned = []; render(); };
-  $("loadDemo").onclick = () => { S = fresh(DEMO); render(); };
+  $("loadDemo").onclick = () => { S = fresh(DEMO, "demo"); render(); };
+  if ($("loadCloud9")) $("loadCloud9").onclick = () => {
+    const T = window.CLOUD9_TEAM;
+    if (!T || !T.pools) { alert("Cloud9 estimate failed to load."); return; }
+    S = fresh({ pools: T.pools, threats: T.threats, synergies: T.synergies, sides: T.sides || "alternate", side_prefs: T.side_prefs || { first_pick: {}, counter: {} } }, "cloud9");
+    render();
+  };
   $("exportPlan").onclick = exportMd;
   if ($("printBrief")) $("printBrief").onclick = () => window.print();
   $("applyJson").onclick = () => {
@@ -165,6 +195,7 @@
       S.pools = d.pools; S.threats = d.threats || {}; S.synergies = d.synergies || {};
       if (d.sides !== undefined) S.sides = d.sides;
       if (d.side_prefs !== undefined) S.side_prefs = d.side_prefs;
+      S.source = d.team === "Cloud9" ? "cloud9" : "custom";
       $("jsonErr").textContent = ""; render();
     } catch (err) { $("jsonErr").textContent = err.message; }
   };

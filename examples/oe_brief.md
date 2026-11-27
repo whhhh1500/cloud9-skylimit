@@ -7,6 +7,16 @@ Burned: none
 
 If a planned pick is denied, mark it burned and re-plan. Do not improvise off this page.
 
+## Bans for game 1 — blue
+
+Fearless bans do not burn a champion for later games; an opponent pick would. Ban these so a held pick stays available.
+
+- **Orianna** (mid, protect, for G3) — hold for G3 mid; threat 50%; opponent pick risk this game 25%
+- **Azir** (mid, spare) — spare mid comfort 6.92; threat 85%; opponent pick risk this game 42%
+- **Rakan** (support, protect, for G3) — hold for G3 support; threat 25%; opponent pick risk this game 12%
+- **Jax** (top, protect, for G3) — hold for G3 top; threat 12%; opponent pick risk this game 6%
+- **Xin Zhao** (jungle, protect, for G3) — hold for G3 jungle; threat 12%; opponent pick risk this game 6%
+
 ## Game plan
 
 ### Game 1 — blue · 100% played

@@ -201,6 +201,9 @@
       poolsOut.push({ role: r, planned: plannedCs, spare: spares[r], burned: burnedCs });
     }
 
+    const bans = FL.suggestBans(pools, planOpts);
+    const nextSide = games.length ? (games[0].side || "") : "";
+
     return {
       title: "Fearless Ledger — pre-series staff brief",
       best_of: bestOf,
@@ -216,7 +219,9 @@
       held,
       diffs,
       pools: poolsOut,
-      risks
+      risks,
+      bans,
+      next_side: nextSide
     };
   }
 
@@ -233,9 +238,25 @@
       "",
       "If a planned pick is denied, mark it burned and re-plan. Do not improvise off this page.",
       "",
-      "## Game plan",
-      ""
     ];
+    const g0 = b.start_game;
+    const side = b.next_side ? " — " + b.next_side : "";
+    lines.push(
+      "## Bans for game " + g0 + side,
+      "",
+      "Fearless bans do not burn a champion for later games; an opponent pick would. Ban these so a held pick stays available.",
+      ""
+    );
+    if (b.bans && b.bans.length) {
+      for (const row of b.bans) {
+        let extra = "";
+        if (row.kind === "protect" && row.game) extra = ", for G" + row.game;
+        lines.push("- **" + row.champion + "** (" + row.role + ", " + row.kind + extra + ") — " + row.reason);
+      }
+    } else {
+      lines.push("No ban recommendations (no remaining pick-threat on held or spare champions).");
+    }
+    lines.push("", "## Game plan", "");
     for (const row of b.games) {
       const side = row.side ? " — " + row.side : "";
       lines.push("### Game " + row.game + side + " · " + pct(row.reach) + " played");

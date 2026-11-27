@@ -7,6 +7,16 @@ Burned: none
 
 If a planned pick is denied, mark it burned and re-plan. Do not improvise off this page.
 
+## Bans for game 1 — blue
+
+Fearless bans do not burn a champion for later games; an opponent pick would. Ban these so a held pick stays available.
+
+- **Gnar** (top, protect, for G3) — hold for G3 top; threat 18%; opponent pick risk this game 9%
+- **Vi** (jungle, spare) — spare jungle comfort 7.27; threat 44%; opponent pick risk this game 22%
+- **Nocturne** (jungle, spare) — spare jungle comfort 6.46; threat 49%; opponent pick risk this game 24%
+- **Syndra** (mid, protect, for G3) — hold for G3 mid; threat 15%; opponent pick risk this game 8%
+- **Sylas** (mid, protect, for G2) — hold for G2 mid; threat 15%; opponent pick risk this game 8%
+
 ## Game plan
 
 ### Game 1 — blue · 100% played

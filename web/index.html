@@ -20,11 +20,18 @@
     <span id="nextGame"></span>
     <button id="reset">Reset series</button>
     <button id="loadDemo">Load demo</button>
+    <button id="loadCloud9">Load Cloud9 (2026 late split)</button>
     <button id="exportPlan">Export staff brief (.md)</button>
     <button id="printBrief">Print brief</button>
   </section>
 
   <section id="summary"></section>
+
+  <section id="bansWrap">
+    <h2>Bans for the next game <small>(Fearless: a ban does not burn the champion for later games; an opponent pick would)</small></h2>
+    <p class="hint">These are the champions to ban this game so a held or spare pick cannot be taken by the opponent and removed from the series. Never bans a champion planned for the current game.</p>
+    <div id="bans"></div>
+  </section>
 
   <section id="staffBriefWrap">
     <h2>Staff brief <small>(one page, for the booth)</small></h2>
@@ -61,11 +68,12 @@
     </div>
   </section>
 </main>
-<footer>Fictional demo data. Model: weight = P(game played) × P(still open | side) × (value + side bonus). On blue only the ban half of a threat applies (you can first-pick after bans); on red the full threat applies. Each champion used at most once; solved exactly.</footer>
+<footer id="footNote">Fictional demo data. Model: weight = P(game played) × P(still open | side) × (value + side bonus). On blue only the ban half of a threat applies (you can first-pick after bans); on red the full threat applies. Each champion used at most once; solved exactly.</footer>
 <div id="fatal" class="err"></div>
 <script>window.addEventListener("error",function(e){document.getElementById("fatal").textContent="Error: "+e.message+" ("+(e.filename||"")+":"+e.lineno+")";});</script>
 <script src="planner.js"></script>
 <script src="brief.js"></script>
+<script src="cloud9_data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

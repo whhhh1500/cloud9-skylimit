@@ -16,6 +16,7 @@ from .planner import (
     greedy_baseline,
     plan_series,
     resolve_sides,
+    suggest_bans,
 )
 
 
@@ -261,6 +262,16 @@ def build_brief(pools, best_of=5, p_win=0.5, threats=None, used=None,
             "burned": burned_cs,
         })
 
+    bans = suggest_bans(
+        pools, result=result, threats=threats, used=used,
+        start_game=start_game, best_of=best_of, p_win=p_win, score=score,
+        synergies=synergies, sides=sides, side_prefs=side_prefs,
+        ban_share=ban_share,
+    )
+    next_side = ""
+    if games:
+        next_side = games[0]["side"] or ""
+
     return {
         "title": "Fearless Ledger — pre-series staff brief",
         "best_of": best_of,
@@ -277,6 +288,8 @@ def build_brief(pools, best_of=5, p_win=0.5, threats=None, used=None,
         "diffs": diffs,
         "pools": pools_out,
         "risks": risks,
+        "bans": bans,
+        "next_side": next_side,
     }
 
 
@@ -294,9 +307,28 @@ def render_markdown(brief):
         "",
         "If a planned pick is denied, mark it burned and re-plan. Do not improvise off this page.",
         "",
-        "## Game plan",
+    ]
+    g0 = b["start_game"]
+    side = (" — " + b["next_side"]) if b.get("next_side") else ""
+    lines += [
+        "## Bans for game " + str(g0) + side,
+        "",
+        "Fearless bans do not burn a champion for later games; an opponent pick would. Ban these so a held pick stays available.",
         "",
     ]
+    if b.get("bans"):
+        for row in b["bans"]:
+            kind = row["kind"]
+            extra = ""
+            if kind == "protect" and row.get("game"):
+                extra = ", for G" + str(row["game"])
+            lines.append(
+                "- **" + row["champion"] + "** (" + row["role"] + ", " + kind + extra
+                + ") — " + row["reason"]
+            )
+    else:
+        lines.append("No ban recommendations (no remaining pick-threat on held or spare champions).")
+    lines += ["", "## Game plan", ""]
     for row in b["games"]:
         side = (" — " + row["side"]) if row["side"] else ""
         lines.append("### Game " + str(row["game"]) + side + " · " + _pct(row["reach"]) + " played")

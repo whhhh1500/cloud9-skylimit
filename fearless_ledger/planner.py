@@ -372,3 +372,131 @@ def evaluate_plan(plan, pools, best_of=5, p_win=0.5, threats=None,
                               * _avail(threats, c2, k, side, ban_share)
                               * bonus)
     return round(float(total), 3)
+
+
+SPARE_BAN_WEIGHT = 0.4
+
+
+def _pick_tuple(pick):
+    if isinstance(pick, dict):
+        return pick["champion"], float(pick["value"])
+    return pick[0], float(pick[1])
+
+
+def _p_opponent_pick(threat, side, ban_share=BAN_SHARE):
+    """P(opponent picks c this game | we do not pick it).
+
+    A Fearless *ban* does not burn the champion for later games; a *pick* does.
+    On our red, the opponent has first pick, so the full threat applies. On our
+    blue (or when sides are ignored) only the pick share of the threat applies.
+    """
+    t = min(max(float(threat or 0.0), 0.0), 0.95)
+    if side == "red":
+        return t
+    return t * (1.0 - ban_share)
+
+
+def suggest_bans(pools, result=None, threats=None, used=None, start_game=1,
+                 best_of=5, p_win=0.5, score=(0, 0), synergies=None,
+                 sides=None, side_prefs=None, n_bans=5, ban_share=BAN_SHARE):
+    """Recommend up to n_bans for the next game of a Fearless series.
+
+    Never ban a champion planned for the current game. Priority:
+      1. protect — planned for a later game (stop the opponent burning it now)
+      2. spare — high-value leftover comfort, discounted by SPARE_BAN_WEIGHT
+
+    Score = P(opponent pick this game) × remaining value (× reach for protect).
+    """
+    threats = threats or {}
+    used = set(used or ())
+    if result is None:
+        result = plan_series(
+            pools, best_of, p_win, threats, used, start_game, score,
+            synergies, sides=sides, side_prefs=side_prefs, ban_share=ban_share,
+        )
+    plan = result.get("plan") or {}
+    reach = result.get("reach") or {}
+    side_map = result.get("sides")
+    if not side_map:
+        resolved = resolve_sides(sides, best_of)
+        side_map = {g: resolved[g - 1] for g in range(1, best_of + 1)} if resolved else {}
+    next_side = side_map.get(start_game)
+
+    now, later = set(), []
+    for gs, row in plan.items():
+        g = int(gs)
+        for role, pick in (row or {}).items():
+            c, v = _pick_tuple(pick)
+            if g == start_game:
+                now.add(c)
+            elif g > start_game:
+                later.append((c, role, g, float(v)))
+
+    def pct(p):
+        return str(int(round(float(p) * 100))) + "%"
+
+    def p_pick(c):
+        return _p_opponent_pick(threats.get(c, 0.0), next_side, ban_share)
+
+    cands = []
+    later_set = {c for c, _, _, _ in later}
+    for c, role, g, v in later:
+        if c in used or c in now:
+            continue
+        pp = p_pick(c)
+        if pp <= 0:
+            continue
+        side_h = side_map.get(g)
+        val = v + _side_bonus(side_prefs, c, side_h)
+        rch = float(reach.get(g, 1.0) or 0.0)
+        sc = pp * rch * val
+        t = float(threats.get(c, 0.0) or 0.0)
+        cands.append({
+            "champion": c,
+            "role": role,
+            "kind": "protect",
+            "game": g,
+            "value": v,
+            "threat": round(t, 3),
+            "p_pick": round(pp, 3),
+            "score": round(sc, 3),
+            "reason": (
+                "hold for G" + str(g) + " " + role
+                + "; threat " + pct(t)
+                + "; opponent pick risk this game " + pct(pp)
+            ),
+        })
+    for role, champs in (pools or {}).items():
+        for c, v in champs.items():
+            if c in used or c in now or c in later_set:
+                continue
+            pp = p_pick(c)
+            if pp <= 0:
+                continue
+            t = float(threats.get(c, 0.0) or 0.0)
+            sc = pp * float(v) * SPARE_BAN_WEIGHT
+            cands.append({
+                "champion": c,
+                "role": role,
+                "kind": "spare",
+                "game": None,
+                "value": float(v),
+                "threat": round(t, 3),
+                "p_pick": round(pp, 3),
+                "score": round(sc, 3),
+                "reason": (
+                    "spare " + role + " comfort " + format(float(v), "g")
+                    + "; threat " + pct(t)
+                    + "; opponent pick risk this game " + pct(pp)
+                ),
+            })
+    cands.sort(key=lambda x: (-x["score"], -x["threat"], x["champion"]))
+    out, seen = [], set()
+    for row in cands:
+        if row["champion"] in seen or row["score"] <= 0:
+            continue
+        seen.add(row["champion"])
+        out.append(row)
+        if len(out) >= n_bans:
+            break
+    return out

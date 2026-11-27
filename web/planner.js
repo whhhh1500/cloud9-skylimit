@@ -315,6 +315,99 @@
     return Math.round(total * 1000) / 1000;
   }
 
-  const api = { ROLES, PAIR_GROUPS, BAN_SHARE, seriesReach, maxAssign, planSeries, greedyBaseline, evaluatePlan, parseSynergies, resolveSides };
+
+  const SPARE_BAN_WEIGHT = 0.4;
+
+  function formatG(x) {
+    const n = Number(x);
+    if (Number.isInteger(n)) return String(n);
+    return String(parseFloat(n.toPrecision(15)));
+  }
+  function pctInt(p) { return String(Math.round(Number(p) * 100)) + "%"; }
+
+  function pOpponentPick(threat, side, banShare) {
+    if (banShare === undefined) banShare = BAN_SHARE;
+    const t = Math.min(Math.max(+(threat || 0), 0), 0.95);
+    if (side === "red") return t;
+    return t * (1 - banShare);
+  }
+
+  function suggestBans(pools, opts) {
+    opts = opts || {};
+    const threats = opts.threats || {};
+    const used = new Set(opts.used || []);
+    const startGame = opts.startGame || 1;
+    const bestOf = opts.bestOf || 5;
+    const nBans = opts.nBans == null ? 5 : opts.nBans;
+    const banShare = opts.banShare == null ? BAN_SHARE : opts.banShare;
+    const sidePrefs = opts.sidePrefs || opts.side_prefs || null;
+    const result = opts.result || planSeries(pools, opts);
+    const plan = result.plan || {};
+    const reach = result.reach || {};
+    let sideMap = result.sides || null;
+    if (!sideMap) {
+      const resolved = resolveSides(opts.sides, bestOf);
+      sideMap = {};
+      if (resolved) for (let g = 1; g <= bestOf; g++) sideMap[g] = resolved[g - 1];
+    }
+    const nextSide = sideMap[startGame] || null;
+    const now = new Set();
+    const later = [];
+    for (const [gs, row] of Object.entries(plan)) {
+      const g = +gs;
+      for (const [role, pick] of Object.entries(row || {})) {
+        const c = pick.champion, v = +pick.value;
+        if (g === startGame) now.add(c);
+        else if (g > startGame) later.push([c, role, g, v]);
+      }
+    }
+    const laterSet = new Set(later.map(x => x[0]));
+    function pPick(c) { return pOpponentPick(threats[c] || 0, nextSide, banShare); }
+    const cands = [];
+    for (const [c, role, g, v] of later) {
+      if (used.has(c) || now.has(c)) continue;
+      const pp = pPick(c);
+      if (pp <= 0) continue;
+      const sideH = sideMap[g] || null;
+      const val = v + sideBonus(sidePrefs, c, sideH);
+      const rch = +(reach[g] != null ? reach[g] : 1);
+      const sc = pp * rch * val;
+      const t = +(threats[c] || 0);
+      cands.push({
+        champion: c, role: role, kind: "protect", game: g, value: v,
+        threat: Math.round(t * 1000) / 1000,
+        p_pick: Math.round(pp * 1000) / 1000,
+        score: Math.round(sc * 1000) / 1000,
+        reason: "hold for G" + g + " " + role + "; threat " + pctInt(t) + "; opponent pick risk this game " + pctInt(pp)
+      });
+    }
+    for (const [role, champs] of Object.entries(pools || {})) {
+      for (const [c, v] of Object.entries(champs || {})) {
+        if (used.has(c) || now.has(c) || laterSet.has(c)) continue;
+        const pp = pPick(c);
+        if (pp <= 0) continue;
+        const t = +(threats[c] || 0);
+        const sc = pp * (+v) * SPARE_BAN_WEIGHT;
+        cands.push({
+          champion: c, role: role, kind: "spare", game: null, value: +v,
+          threat: Math.round(t * 1000) / 1000,
+          p_pick: Math.round(pp * 1000) / 1000,
+          score: Math.round(sc * 1000) / 1000,
+          reason: "spare " + role + " comfort " + formatG(+v) + "; threat " + pctInt(t) + "; opponent pick risk this game " + pctInt(pp)
+        });
+      }
+    }
+    cands.sort((a, b) => b.score - a.score || b.threat - a.threat || (a.champion < b.champion ? -1 : 1));
+    const out = [], seen = new Set();
+    for (const row of cands) {
+      if (seen.has(row.champion) || row.score <= 0) continue;
+      seen.add(row.champion);
+      out.push(row);
+      if (out.length >= nBans) break;
+    }
+    return out;
+  }
+
+  const api = { ROLES, PAIR_GROUPS, BAN_SHARE, SPARE_BAN_WEIGHT, seriesReach, maxAssign, planSeries, greedyBaseline, evaluatePlan, parseSynergies, resolveSides, suggestBans };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.FearlessLedger = api;
 })(typeof self !== "undefined" ? self : this);
