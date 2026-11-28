@@ -1,0 +1,416 @@
+{
+  "team": "Cloud9",
+  "n_games": 39,
+  "pools": {
+    "top": {
+      "Rumble": 7.85,
+      "Gnar": 7.42,
+      "K'Sante": 7.19,
+      "Ambessa": 6.92,
+      "Olaf": 6.46,
+      "Camille": 6.46,
+      "Kennen": 5.7,
+      "Varus": 5.7,
+      "Renekton": 5.42,
+      "Aatrox": 4.92,
+      "Jayce": 4.92,
+      "Corki": 1.7,
+      "Volibear": 1.7,
+      "Malphite": 1.7,
+      "Jax": 1.7,
+      "Zaahen": 1.7
+    },
+    "jungle": {
+      "Jarvan IV": 8.07,
+      "Vi": 7.27,
+      "Poppy": 6.46,
+      "Nocturne": 6.46,
+      "Xin Zhao": 6.46,
+      "Naafiri": 6.46,
+      "Wukong": 6.42,
+      "Qiyana": 5.7,
+      "Lee Sin": 5.13,
+      "Trundle": 5.13,
+      "Sejuani": 4.92,
+      "Skarner": 3.79,
+      "Lillia": 1.7
+    },
+    "mid": {
+      "Syndra": 8.07,
+      "Sylas": 7.85,
+      "Orianna": 7.7,
+      "Locke": 6.46,
+      "Akali": 6.46,
+      "Cassiopeia": 5.7,
+      "Viktor": 5.7,
+      "Annie": 5.7,
+      "Yone": 5.42,
+      "Ryze": 5.13,
+      "Aurora": 2.92,
+      "Ahri": 1.7,
+      "Vex": 1.7,
+      "Taliyah": 1.7
+    },
+    "bot": {
+      "Ezreal": 8.59,
+      "Kalista": 8.07,
+      "Ziggs": 6.47,
+      "Jhin": 6.46,
+      "Ashe": 5.7,
+      "Corki": 5.7,
+      "Caitlyn": 5.42,
+      "Yunara": 5.42,
+      "Lucian": 5.13,
+      "Cassiopeia": 4.92,
+      "Aphelios": 1.7
+    },
+    "support": {
+      "Karma": 8.87,
+      "Renata Glasc": 8.07,
+      "Shen": 6.46,
+      "Rakan": 6.46,
+      "Nautilus": 6.42,
+      "Neeko": 5.7,
+      "Lulu": 5.42,
+      "Leona": 4.92,
+      "Milio": 4.92,
+      "Seraphine": 4.92,
+      "Alistar": 4.92,
+      "Bard": 4.42,
+      "Camille": 1.7,
+      "Thresh": 1.7
+    }
+  },
+  "threats": {
+    "Cassiopeia": 0.828,
+    "Vi": 0.628,
+    "Nocturne": 0.51,
+    "Akali": 0.294,
+    "Orianna": 0.267,
+    "Ezreal": 0.237,
+    "Lucian": 0.231,
+    "Jarvan IV": 0.206,
+    "Nautilus": 0.201,
+    "Lulu": 0.191,
+    "Olaf": 0.191,
+    "Xin Zhao": 0.191,
+    "Pantheon": 0.18,
+    "Kalista": 0.175,
+    "Ambessa": 0.165,
+    "Locke": 0.165,
+    "Seraphine": 0.165,
+    "Renekton": 0.16,
+    "Sylas": 0.16,
+    "Nami": 0.154,
+    "Qiyana": 0.154,
+    "Wukong": 0.149,
+    "Viktor": 0.145,
+    "Gnar": 0.139,
+    "Jayce": 0.139,
+    "K'Sante": 0.139,
+    "Lee Sin": 0.139,
+    "Syndra": 0.134,
+    "Vayne": 0.134,
+    "Karma": 0.129,
+    "Naafiri": 0.129,
+    "Camille": 0.128,
+    "Ahri": 0.124,
+    "Galio": 0.124,
+    "Poppy": 0.124,
+    "Rumble": 0.124,
+    "Bard": 0.109,
+    "Ryze": 0.109,
+    "Ashe": 0.103,
+    "Jhin": 0.103,
+    "Renata Glasc": 0.103
+  },
+  "synergies": {
+    "mid+jungle": {
+      "Orianna+Jarvan IV": 1.31,
+      "Aurora+Skarner": 1.21,
+      "Orianna+Naafiri": 1.21
+    },
+    "bot+support": {
+      "Kalista+Renata Glasc": 1.51,
+      "Ezreal+Karma": 1.41,
+      "Yunara+Lulu": 1.41,
+      "Ziggs+Nautilus": 1.31,
+      "Caitlyn+Bard": 1.31,
+      "Lucian+Milio": 1.21
+    }
+  },
+  "notes": [
+    "39 games for Cloud9"
+  ],
+  "_note": "Estimated from 39 historical games for Cloud9. comfort = 6*(1-exp(-n/3)) + 4*winrate; threat = (opp picks+bans)/games; synergy bonus = 1+4*(co-occ/games) if co-occ>=2, cap 3. Source: Leaguepedia Cargo for Cloud9. Window: since 2026-08-01. Threats tailored to Team Liquid: 31 of their games, weight 0.795 (w = n/(n+8)) on their own pick+ban rate, rest on the general list.",
+  "source": "leaguepedia",
+  "window": "since 2026-08-01",
+  "general_threats": {
+    "Nocturne": 0.487,
+    "Vi": 0.436,
+    "Cassiopeia": 0.41,
+    "Akali": 0.308,
+    "Bard": 0.282,
+    "Jarvan IV": 0.256,
+    "Poppy": 0.231,
+    "Nautilus": 0.231,
+    "Rumble": 0.231,
+    "Viktor": 0.205,
+    "Gnar": 0.179,
+    "Xin Zhao": 0.179,
+    "Jayce": 0.179,
+    "Orianna": 0.179,
+    "Olaf": 0.179,
+    "K'Sante": 0.179,
+    "Ambessa": 0.179,
+    "Locke": 0.179,
+    "Lee Sin": 0.179,
+    "Lulu": 0.179,
+    "Seraphine": 0.179,
+    "Vayne": 0.154,
+    "Renekton": 0.154,
+    "Ezreal": 0.154,
+    "Syndra": 0.154,
+    "Sylas": 0.154,
+    "Ryze": 0.154,
+    "Lucian": 0.128,
+    "Twisted Fate": 0.128,
+    "Rell": 0.128,
+    "Naafiri": 0.128,
+    "Karma": 0.128,
+    "Varus": 0.128,
+    "Alistar": 0.128,
+    "Pantheon": 0.128,
+    "Maokai": 0.128,
+    "Qiyana": 0.128,
+    "Milio": 0.103,
+    "Skarner": 0.103,
+    "Rakan": 0.103,
+    "Galio": 0.103,
+    "Wukong": 0.103,
+    "Yunara": 0.103,
+    "Gwen": 0.103,
+    "Ahri": 0.103,
+    "Kalista": 0.103
+  },
+  "scouting": {
+    "opponent": "Team Liquid",
+    "opponent_games": 31,
+    "head_to_head": 4,
+    "weight": 0.795,
+    "shrink_k": 8.0,
+    "pool_moves": [
+      {
+        "champion": "Cassiopeia",
+        "general": 0.41,
+        "vs_opponent": 0.828,
+        "opponent_rate": 0.935
+      },
+      {
+        "champion": "Vi",
+        "general": 0.436,
+        "vs_opponent": 0.628,
+        "opponent_rate": 0.677
+      },
+      {
+        "champion": "Bard",
+        "general": 0.282,
+        "vs_opponent": 0.109,
+        "opponent_rate": 0.065
+      },
+      {
+        "champion": "Alistar",
+        "general": 0.128,
+        "vs_opponent": 0.0,
+        "opponent_rate": 0.065
+      },
+      {
+        "champion": "Camille",
+        "general": 0.0,
+        "vs_opponent": 0.128,
+        "opponent_rate": 0.161
+      },
+      {
+        "champion": "Varus",
+        "general": 0.128,
+        "vs_opponent": 0.0,
+        "opponent_rate": 0.032
+      },
+      {
+        "champion": "Poppy",
+        "general": 0.231,
+        "vs_opponent": 0.124,
+        "opponent_rate": 0.097
+      },
+      {
+        "champion": "Rumble",
+        "general": 0.231,
+        "vs_opponent": 0.124,
+        "opponent_rate": 0.097
+      },
+      {
+        "champion": "Lucian",
+        "general": 0.128,
+        "vs_opponent": 0.231,
+        "opponent_rate": 0.258
+      },
+      {
+        "champion": "Ashe",
+        "general": 0.0,
+        "vs_opponent": 0.103,
+        "opponent_rate": 0.129
+      },
+      {
+        "champion": "Jhin",
+        "general": 0.0,
+        "vs_opponent": 0.103,
+        "opponent_rate": 0.129
+      },
+      {
+        "champion": "Milio",
+        "general": 0.103,
+        "vs_opponent": 0.0,
+        "opponent_rate": 0.032
+      },
+      {
+        "champion": "Rakan",
+        "general": 0.103,
+        "vs_opponent": 0.0,
+        "opponent_rate": 0.097
+      },
+      {
+        "champion": "Renata Glasc",
+        "general": 0.0,
+        "vs_opponent": 0.103,
+        "opponent_rate": 0.129
+      },
+      {
+        "champion": "Skarner",
+        "general": 0.103,
+        "vs_opponent": 0.0,
+        "opponent_rate": 0.0
+      },
+      {
+        "champion": "Yunara",
+        "general": 0.103,
+        "vs_opponent": 0.0,
+        "opponent_rate": 0.065
+      },
+      {
+        "champion": "Orianna",
+        "general": 0.179,
+        "vs_opponent": 0.267,
+        "opponent_rate": 0.29
+      },
+      {
+        "champion": "Ezreal",
+        "general": 0.154,
+        "vs_opponent": 0.237,
+        "opponent_rate": 0.258
+      },
+      {
+        "champion": "Kalista",
+        "general": 0.103,
+        "vs_opponent": 0.175,
+        "opponent_rate": 0.194
+      },
+      {
+        "champion": "Viktor",
+        "general": 0.205,
+        "vs_opponent": 0.145,
+        "opponent_rate": 0.129
+      },
+      {
+        "champion": "Jarvan IV",
+        "general": 0.256,
+        "vs_opponent": 0.206,
+        "opponent_rate": 0.194
+      }
+    ],
+    "payoff": {
+      "tailored_value": 131.828,
+      "generic_value_vs_opponent": 129.265,
+      "gain": 2.563,
+      "changed_slots": [
+        {
+          "game": 1,
+          "role": "top",
+          "generic": "Rumble",
+          "tailored": "Gnar"
+        },
+        {
+          "game": 2,
+          "role": "top",
+          "generic": "Camille",
+          "tailored": "Kennen"
+        },
+        {
+          "game": 2,
+          "role": "mid",
+          "generic": "Sylas",
+          "tailored": "Syndra"
+        },
+        {
+          "game": 2,
+          "role": "jungle",
+          "generic": "Wukong",
+          "tailored": "Poppy"
+        },
+        {
+          "game": 2,
+          "role": "support",
+          "generic": "Shen",
+          "tailored": "Rakan"
+        },
+        {
+          "game": 3,
+          "role": "top",
+          "generic": "Gnar",
+          "tailored": "Rumble"
+        },
+        {
+          "game": 3,
+          "role": "mid",
+          "generic": "Syndra",
+          "tailored": "Sylas"
+        },
+        {
+          "game": 4,
+          "role": "top",
+          "generic": "Kennen",
+          "tailored": "Varus"
+        },
+        {
+          "game": 4,
+          "role": "bot",
+          "generic": "Jhin",
+          "tailored": "Corki"
+        },
+        {
+          "game": 4,
+          "role": "support",
+          "generic": "Neeko",
+          "tailored": "Shen"
+        },
+        {
+          "game": 5,
+          "role": "top",
+          "generic": "Aatrox",
+          "tailored": "K'Sante"
+        },
+        {
+          "game": 5,
+          "role": "bot",
+          "generic": "Corki",
+          "tailored": "Caitlyn"
+        },
+        {
+          "game": 5,
+          "role": "support",
+          "generic": "Rakan",
+          "tailored": "Neeko"
+        }
+      ]
+    }
+  }
+}

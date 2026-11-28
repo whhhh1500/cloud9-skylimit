@@ -24,6 +24,8 @@ def main(argv=None):
     ap.add_argument("--until", help="Keep games on or before this date (YYYY-MM-DD)")
     ap.add_argument("--patch", help="Keep this patch only (exact or dotted prefix, e.g. 26.17)")
     ap.add_argument("--tournament", help="With --from-wiki, substring filter on the tournament name")
+    ap.add_argument("--opponent", metavar="TEAM",
+                    help="Tailor threats to this opponent from their own games (same source and window)")
     ap.add_argument("--list-teams", action="store_true", help="With --from-oe, list team names and game counts")
     ap.add_argument("--list-tournaments", action="store_true", help="With --from-wiki, list tournament names and game counts")
     a = ap.parse_args(argv)
@@ -88,6 +90,34 @@ def main(argv=None):
             window.append("tournament " + a.tournament)
         res["window"] = ", ".join(window)
         res["_note"] = (res.get("_note") or "") + " Window: " + res["window"] + "."
+    if a.opponent:
+        from .scout import apply_scouting, scouting_payoff
+        if a.from_grid:
+            from .grid_client import fetch_team_history
+            opp_blob = fetch_team_history(a.opponent)
+        elif a.from_wiki:
+            from .wiki import load_wiki_team
+            opp_blob = load_wiki_team(
+                a.opponent, since=a.since, until=a.until, tournament=a.tournament, patch=a.patch,
+            )
+        elif a.from_oe:
+            from .oracles import load_oe_csv
+            opp_blob = load_oe_csv(
+                a.from_oe, team=a.opponent, league=a.league, year=a.year, split=a.split,
+                since=a.since, until=a.until, patch=a.patch,
+            )
+        else:
+            opp_blob = blob
+        res = apply_scouting(res, opp_blob, a.opponent, us=a.team)
+        pay = scouting_payoff(res)
+        res["scouting"]["payoff"] = pay
+        sc = res["scouting"]
+        print(
+            f"scouted {a.opponent}: {sc['opponent_games']} games (h2h {sc['head_to_head']}), weight {sc['weight']}; "
+            f"tailored plan {pay['tailored_value']} vs generic plan {pay['generic_value_vs_opponent']} "
+            f"against this opponent ({len(pay['changed_slots'])} slots changed)",
+            file=sys.stderr,
+        )
     text = json.dumps(res, indent=2)
     if a.out:
         Path(a.out).write_text(text + "\n")

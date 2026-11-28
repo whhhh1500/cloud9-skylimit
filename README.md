@@ -42,6 +42,11 @@ Evidence that this is a real, current pain for pro staffs:
 - Estimates those inputs from a GRID-like history dump, a live GRID pull (when `GRID_API_KEY` is set), a public Oracle's Elixir match CSV, or a live Leaguepedia Cargo pull — the last two need no vendor key. Date / patch / tournament filters keep the estimate on the current split or patch, not the whole year.
 - Renders a one-page pre-series staff brief (why this pick, in this game, on this side; what is held and why).
 - **Fearless ban recommendations** for the next game: because a ban does not burn a champion for later games but an opponent *pick* would, the planner names up to five bans that protect a later planned pick or a high-value spare. Never bans a champion planned for the current game. On our red (opponent first pick) the full threat is used; on our blue only the pick share of the threat applies.
+- **Opponent scouting** (`--opponent TEAM`): a Bo5 is against one team, so the threat list is
+  re-estimated from that team's own games (their pick-or-ban rate per champion) and shrunk toward
+  the general list by sample size (`w = n/(n+8)`), same source and date window. Head-to-head games
+  are counted. The estimate reports which of our pool champions moved and what the tailored plan
+  is worth against the generic plan, both scored against that opponent.
 
 ```bash
 pip install -r requirements.txt
@@ -63,7 +68,16 @@ python -m fearless_ledger.estimate --from-wiki Cloud9 --list-tournaments
 python -m fearless_ledger.estimate --from-wiki Cloud9 --since 2026-08-01 --out examples/cloud9_estimated_team.json
 python -m fearless_ledger.cli examples/cloud9_estimated_team.json --sides alternate --brief examples/cloud9_brief.md
 # OE / wiki windows: --since / --until / --patch / --tournament
+# Tailor threats to the next opponent (works with history JSON, --from-oe, --from-wiki, --from-grid):
+python -m fearless_ledger.estimate --from-wiki Cloud9 --since 2026-08-01 --opponent "Team Liquid" --out examples/cloud9_vs_team_liquid.json
+python -m fearless_ledger.cli examples/cloud9_vs_team_liquid.json --sides alternate --brief
 ```
+
+Scouting example (Leaguepedia, since 2026-08-01): Team Liquid has 31 games in the window (4 against Cloud9),
+weight 0.795. Cassiopeia moves from 41% general threat to 83% (Liquid picked or banned it in 94% of
+their games), Vi from 44% to 63%, while Bard drops from 28% to 11%. The tailored plan changes 13 of 25
+slots and is worth **131.8 vs. 129.3** for the generic plan when both are scored against Liquid's
+threats (+2.0%; this is a gain inside the model, not a backtest). Against FlyQuest (38 games, weight 0.826): 130.2 vs. 128.7, 11 slots changed.
 
 On the bundled fictional demo, without synergies or sides, the planner's expected series value is 144.7 vs. 135.1 for greedy
 under the same model: it holds contested picks (Azir, Kalista) instead of losing them, and
@@ -118,6 +132,8 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
 5. ~~Fearless ban recommendations for the next game.~~ Done as `fearless_ledger.planner.suggest_bans`
    (Python and browser; included in the staff brief and the Web UI ban panel). Protects later planned
    picks and high-value spares; never bans the current game's planned champions.
+6. ~~Opponent-specific threats.~~ Done as `fearless_ledger.scout` (`--opponent TEAM`, shrinkage toward the
+   general list, payoff vs. the generic plan). Next: the same in the Web UI.
 
 ## JetBrains tools
 
