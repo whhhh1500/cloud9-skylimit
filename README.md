@@ -77,7 +77,7 @@ Scouting example (Leaguepedia, since 2026-08-01): Team Liquid has 31 games in th
 weight 0.795. Cassiopeia moves from 41% general threat to 83% (Liquid picked or banned it in 94% of
 their games), Vi from 44% to 63%, while Bard drops from 28% to 11%. The tailored plan changes 13 of 25
 slots and is worth **131.8 vs. 129.3** for the generic plan when both are scored against Liquid's
-threats (+2.0%; this is a gain inside the model, not a backtest). Against FlyQuest (38 games, weight 0.826): 130.2 vs. 128.7, 11 slots changed.
+threats (+2.0% inside the model; see [Backtest](#backtest) for what survives real drafts — on availability, scouting did not measurably help). Against FlyQuest (38 games, weight 0.826): 130.2 vs. 128.7, 11 slots changed.
 
 On the bundled fictional demo, without synergies or sides, the planner's expected series value is 144.7 vs. 135.1 for greedy
 under the same model: it holds contested picks (Azir, Kalista) instead of losing them, and
@@ -92,6 +92,38 @@ for red (counter-pick) games. High-threat Kalista is still refused.
 The same planner, but fed pools / threats / synergies estimated from the bundled Oracle's Elixir-shaped fixture (`examples/oe_history.csv`, 16 games for Demo; numbers match the GRID-shaped dump), plans **117.8 vs. greedy 109.9 (+7.2%)** with alternating sides. G1 spends Aatrox / Vi / Sylas / Varus / Rell on blue (Sylas+Vi, Varus+Rell). The comfort scores here come from volume and win rate, not a hand-tuned tier list, so the absolute value is lower than the authored demo; the planner still beats "best pick now".
 
 For a real roster, `--from-wiki Cloud9` pulls Leaguepedia scoreboards (attribute [lol.fandom.com](https://lol.fandom.com/)) and the same estimator. A 2026 window from 1 August through Worlds Play-In (39 games, Leaguepedia) is saved in `examples/cloud9_estimated_team.json` / `examples/cloud9_brief.md`: **134.4 vs. greedy 117.5 (+14.4%)** with alternating sides. G1 on blue spends Rumble / Jarvan IV / Orianna / Ezreal / Karma (Orianna+Jarvan IV, Ezreal+Karma); Kalista+Renata Glasc is held for a later blue game. Suggested G1 bans on that estimate: Gnar (protect for G3), Vi and Nocturne (high-threat jungle spares), Syndra (protect for G3), Sylas (protect for G2). Alternatively, point `--from-oe` at a local daily OE CSV (fetch at most once per day; do not commit the 70+ MB file). Both accept `--since` / `--until` / `--patch` so late-split form is not diluted by Lock-In games.
+
+## Backtest
+
+`python -m fearless_ledger.backtest examples/wiki_history_lcs2026.json --team Cloud9 --out examples/backtest_cloud9.md`
+
+Walk-forward on real 2026 series. `examples/wiki_history_lcs2026.json` is one Leaguepedia Cargo pull
+(all LCS 2026 games plus every Cloud9 game, 289 games). For each Cloud9 series in date order, pools /
+threats / synergies are re-estimated from games **strictly before** that series, threats are scouted
+toward the actual opponent (LCS opponents only; Americas Cup / Worlds opponents have no games in the
+file and fall back to general threats), and both the Fearless Ledger plan and the "best pick now"
+greedy plan are checked against the games actually played. A slot counts as *available* if that
+champion was not banned by either side in that game, not picked by the opponent, and not played by
+either team earlier in the series. Series with fewer than 10 earlier Cloud9 games are skipped.
+
+32 series (97 games, 485 slots per policy; 4 early series skipped):
+
+| | planner | greedy | difference (series bootstrap 95%) |
+|---|---|---|---|
+| Pre-series plan: available | 335/485 = 0.691 | 251/485 = 0.518 | +0.173 [0.115, 0.237] |
+| Pre-series plan: same champion Cloud9 played (same game) | 37 (0.076) | 42 (0.087) | -0.011 [-0.040, 0.018] |
+| Live re-plan before each game: available | 351/485 = 0.724 | 310/485 = 0.639 | +0.085 [0.038, 0.133] |
+| Live re-plan: same champion Cloud9 played (same game) | 62 (0.128) | 60 (0.124) | +0.004 [-0.026, 0.033] |
+
+Planner availability was higher in 25 of 32 series, lower in 3 (pre-series plan). Mean planned comfort is
+lower for the planner (7.53 vs 8.05) because it avoids contested picks; counting an unavailable slot as 0,
+the realised comfort is 5.20 vs 4.24. With opponent scouting switched off (`--no-scout`) planner
+availability is 0.699 pre-series and 0.711 live, so on this metric the scouting step shows no clear gain.
+
+What this does **not** show: availability is a proxy, not wins. Opponents would have drafted differently
+against a different plan, overlap with Cloud9's real picks is low for both policies (the estimator only
+knows champions already played), and 32 series from one team is a small sample. Full table, unavailable
+reasons and per-series rows: [`examples/backtest_cloud9.md`](examples/backtest_cloud9.md).
 
 ## Web UI (no install)
 
