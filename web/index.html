@@ -21,11 +21,17 @@
     <button id="reset">Reset series</button>
     <button id="loadDemo">Load demo</button>
     <button id="loadCloud9">Load Cloud9 (2026 late split)</button>
+    <label>Opponent <select id="opponent"><option value="">General (all opponents)</option></select></label>
     <button id="exportPlan">Export staff brief (.md)</button>
     <button id="printBrief">Print brief</button>
   </section>
 
   <section id="summary"></section>
+
+  <section id="scoutWrap" hidden>
+    <h2>Opponent scouting <small>(threats re-estimated from this team's own games, shrunk toward the general list: w = n/(n+8))</small></h2>
+    <div id="scout"></div>
+  </section>
 
   <section id="bansWrap">
     <h2>Bans for the next game <small>(Fearless: a ban does not burn the champion for later games; an opponent pick would)</small></h2>
@@ -74,6 +80,8 @@
 <script src="planner.js"></script>
 <script src="brief.js"></script>
 <script src="cloud9_data.js"></script>
+<script src="opponents_data.js"></script>
+<script src="scout.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

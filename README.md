@@ -129,8 +129,9 @@ reasons and per-series rows: [`examples/backtest_cloud9.md`](examples/backtest_c
 
 `web/` is a dependency-free single page: `cd web && python3 -m http.server` and open
 http://localhost:8000 (or just open `web/index.html`). It runs the same exact optimiser in the
-browser (Hungarian algorithm plus pair enumeration in `web/planner.js`, checked against the
-Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
+browser (a line-by-line port of scipy's shortest-augmenting-path assignment solver, including its
+tie-breaking, plus pair enumeration in `web/planner.js`; checked against the Python/scipy solver on 40
+random series in `tests/test_web_parity.py`, and on the real Cloud9 estimate in `tests/test_web_scout_parity.py`).
 
 - Series plan table: every remaining game × role, with the probability each game is played.
 - Click any champion to mark it burned; set the score and the plan re-solves for the rest of the series.
@@ -143,6 +144,20 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
   Export as Markdown or print the page. If a planned pick is denied, mark it burned and re-plan.
 - **Load Cloud9 (2026 late split)** bakes the Leaguepedia estimate into the page (no network). **Load demo** returns to the fictional roster.
 - **Bans for the next game**: a panel lists protect vs spare recommendations with reasons; it updates when you burn a champion or change the score / side.
+- **Opponent** selector (next to *Load Cloud9*): pick one of the seven LCS teams Cloud9 played since
+  2026-08-01 (Team Liquid, FlyQuest, Shopify Rebellion, LYON, Dignitas, Disguised, Sentinels). The threat
+  list is replaced by that team's tailored threats and the plan, bans and brief re-solve. A scouting panel
+  shows the team's sample (n games, head-to-head, weight `w = n/(n+8)`), **tailored vs generic plan value,
+  both scored against this opponent**, the slots that changed, and our pool champions whose threat moved
+  most (general → tailored, with the team's own pick/ban rate). The tables are baked offline by
+  `python3 scripts/bake_opponents.py` from `examples/wiki_history_lcs2026.json` with the same
+  `fearless_ledger.scout` code (`web/opponents_data.js`, ~14 KB, no network); `tests/test_web_scout_parity.py`
+  checks threats, plan values, changed slots and moved champions against Python for every team.
+  Deep link: `index.html#opponent=FlyQuest`. On this LCS-only file (fewer games per team than the live
+  pull quoted above): FlyQuest 23 games, w 0.742, **134.6 vs 129.7**, 13 slots changed; Team Liquid
+  24 games, w 0.75, 131.4 vs 131.8 — with Cloud9's 11–16-champion pools the mid–jungle / bot–support
+  step exceeds the enumeration cap and uses a local search (Python and browser alike), so a tailored plan
+  can trail slightly.
 - Edit pools, threats, synergies, sides and side prefs as JSON.
 
 ![Web UI after game 1](docs/web_ui.png)
@@ -165,7 +180,8 @@ Python/scipy solver on 40 random series in `tests/test_web_parity.py`).
    (Python and browser; included in the staff brief and the Web UI ban panel). Protects later planned
    picks and high-value spares; never bans the current game's planned champions.
 6. ~~Opponent-specific threats.~~ Done as `fearless_ledger.scout` (`--opponent TEAM`, shrinkage toward the
-   general list, payoff vs. the generic plan). Next: the same in the Web UI.
+   general list, payoff vs. the generic plan), and in the Web UI (Opponent selector with baked per-team
+   threat tables for Cloud9's LCS opponents, payoff panel, parity-tested against Python).
 
 ## JetBrains tools
 

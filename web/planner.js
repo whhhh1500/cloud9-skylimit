@@ -1,5 +1,5 @@
 // Fearless Ledger planner — browser/Node port of fearless_ledger/planner.py.
-// Exact assignment via the Hungarian algorithm; mid-jungle and bot-support
+// Exact assignment via a port of scipy's shortest-augmenting-path LSAP; mid-jungle and bot-support
 // pairs are enumerated so synergy bonuses enter the objective. Optional
 // blue/red sides change availability (ban-only on blue) and add first-pick
 // / counter-pick bonuses. No dependencies.
@@ -38,40 +38,73 @@
     return probs;
   }
 
-  function hungarianMin(cost) {
-    const n = cost.length, m = cost[0].length;
-    const INF = Infinity;
-    const u = new Array(n + 1).fill(0), v = new Array(m + 1).fill(0);
-    const p = new Array(m + 1).fill(0), way = new Array(m + 1).fill(0);
-    for (let i = 1; i <= n; i++) {
-      p[0] = i; let j0 = 0;
-      const minv = new Array(m + 1).fill(INF), used = new Array(m + 1).fill(false);
-      do {
-        used[j0] = true;
-        const i0 = p[j0]; let delta = INF, j1 = 0;
-        for (let j = 1; j <= m; j++) if (!used[j]) {
-          const cur = cost[i0 - 1][j - 1] - u[i0] - v[j];
-          if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
-          if (minv[j] < delta) { delta = minv[j]; j1 = j; }
-        }
-        for (let j = 0; j <= m; j++) {
-          if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta;
-        }
-        j0 = j1;
-      } while (p[j0] !== 0);
-      do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+  // Rectangular linear assignment (minimise), a line-by-line port of the
+  // shortest-augmenting-path solver behind scipy.optimize.linear_sum_assignment
+  // (Crouse 2016), including its tie-breaking, so exact ties (e.g. two
+  // uncontested champions with the same comfort) resolve the same way as in
+  // Python. Returns [[row, col], ...] sorted by row.
+  function lsap(costIn) {
+    let nr = costIn.length, nc = nr ? costIn[0].length : 0;
+    if (!nr || !nc) return [];
+    const transpose = nc < nr;
+    let cost;
+    if (transpose) {
+      cost = new Float64Array(nr * nc);
+      for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) cost[j * nr + i] = costIn[i][j];
+      const t = nr; nr = nc; nc = t;
+    } else {
+      cost = new Float64Array(nr * nc);
+      for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) cost[i * nc + j] = costIn[i][j];
     }
-    const a = new Array(n).fill(-1);
-    for (let j = 1; j <= m; j++) if (p[j]) a[p[j] - 1] = j - 1;
-    return a;
+    const u = new Float64Array(nr), v = new Float64Array(nc), spc = new Float64Array(nc);
+    const path = new Int32Array(nc).fill(-1), col4row = new Int32Array(nr).fill(-1), row4col = new Int32Array(nc).fill(-1);
+    const SR = new Uint8Array(nr), SC = new Uint8Array(nc), remaining = new Int32Array(nc);
+    for (let curRow = 0; curRow < nr; curRow++) {
+      let minVal = 0, numRemaining = nc, i = curRow, sink = -1;
+      for (let it = 0; it < nc; it++) remaining[it] = nc - it - 1;
+      SR.fill(0); SC.fill(0); spc.fill(Infinity);
+      while (sink === -1) {
+        let index = -1, lowest = Infinity;
+        SR[i] = 1;
+        for (let it = 0; it < numRemaining; it++) {
+          const j = remaining[it];
+          const r = minVal + cost[i * nc + j] - u[i] - v[j];
+          if (r < spc[j]) { path[j] = i; spc[j] = r; }
+          if (spc[j] < lowest || (spc[j] === lowest && row4col[j] === -1)) { lowest = spc[j]; index = it; }
+        }
+        minVal = lowest;
+        if (minVal === Infinity) return [];  // infeasible (not reachable with finite costs)
+        const j = remaining[index];
+        if (row4col[j] === -1) sink = j; else i = row4col[j];
+        SC[j] = 1;
+        remaining[index] = remaining[--numRemaining];
+      }
+      u[curRow] += minVal;
+      for (let r = 0; r < nr; r++) if (SR[r] && r !== curRow) u[r] += minVal - spc[col4row[r]];
+      for (let c = 0; c < nc; c++) if (SC[c]) v[c] -= minVal - spc[c];
+      let j = sink;
+      for (;;) {
+        const r = path[j];
+        row4col[j] = r;
+        const t = col4row[r]; col4row[r] = j; j = t;
+        if (r === curRow) break;
+      }
+    }
+    const out = [];
+    if (transpose) {
+      // rows of the transposed problem are original columns; sort by original row
+      for (let c = 0; c < nr; c++) out.push([col4row[c], c]);
+      out.sort((x, y) => x[0] - y[0]);
+    } else {
+      for (let r = 0; r < nr; r++) out.push([r, col4row[r]]);
+    }
+    return out;
   }
 
   function maxAssign(W) {
     const n = W.length, m = n ? W[0].length : 0;
     if (!n || !m) return [];
-    if (n <= m) return hungarianMin(W.map(r => r.map(x => -x))).map((c, i) => [i, c]);
-    const T = []; for (let j = 0; j < m; j++) { T.push([]); for (let i = 0; i < n; i++) T[j].push(-W[i][j]); }
-    return hungarianMin(T).map((r, j) => [r, j]);
+    return lsap(W.map(r => r.map(x => -x)));
   }
 
   function parseSynergies(raw) {

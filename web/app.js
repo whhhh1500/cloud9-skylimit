@@ -1,7 +1,8 @@
 // Fearless Ledger web UI. No build step, no network: open index.html.
 (function () {
   "use strict";
-  const FL = window.FearlessLedger, FB = window.FearlessBrief, ROLES = FL.ROLES;
+  const FL = window.FearlessLedger, FB = window.FearlessBrief, FS = window.FearlessScout, ROLES = FL.ROLES;
+  const OPP = (window.CLOUD9_OPPONENTS && window.CLOUD9_OPPONENTS.opponents) || {};
   const DEMO = {
     pools: {
       top: { Aatrox: 9, Rumble: 8, Gnar: 7, Ksante: 7, Renekton: 6, Jax: 5, Sion: 5 },
@@ -33,6 +34,68 @@
              bestOf: 5, pWin: 0.5, score: [0, 0], burned: [],
              source: source || d.source || "demo" };
   }
+  const pct = x => Math.round(Number(x) * 100) + "%";
+  const short = name => String(name).replace(/\s*\(.*\)\s*$/, "");
+
+  function cloud9Base() {
+    const T = window.CLOUD9_TEAM;
+    if (!T || !T.pools) return null;
+    return { pools: T.pools, threats: T.threats, synergies: T.synergies, sides: T.sides || "alternate",
+             side_prefs: T.side_prefs || { first_pick: {}, counter: {} } };
+  }
+
+  // Replace the threats with the opponent-tailored table (Cloud9 pools only)
+  // and keep the general list so the payoff can be compared.
+  function chooseOpponent(name) {
+    const base = cloud9Base();
+    if (!name) {
+      if (S.opponent) { S.threats = structuredClone(S.general_threats || S.threats); }
+      S.opponent = null; S.general_threats = null; render(); return;
+    }
+    const o = OPP[name];
+    if (!o || !base) return;
+    if (S.source !== "cloud9") S = fresh(base, "cloud9");
+    S.general_threats = structuredClone(base.threats);
+    S.threats = structuredClone(o.threats);
+    S.opponent = name;
+    render();
+  }
+
+  function renderScout(o) {
+    const wrap = $("scoutWrap");
+    if (!wrap) return;
+    const opp = S.opponent && OPP[S.opponent];
+    if ($("opponent")) $("opponent").value = opp ? S.opponent : "";
+    if (!opp || !FS || seriesOver()) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    const W = window.CLOUD9_OPPONENTS, name = short(S.opponent);
+    const pay = FS.payoff(S.pools, S.general_threats || {}, S.threats, o);
+    const moves = FS.poolMoves(S.pools, S.general_threats || {}, S.threats, opp.pool_rates);
+    const gain = pay.gain, sign = gain >= 0 ? "+" : "";
+    const fresh0 = o.startGame === 1 && !S.burned.length;
+    let h = '<p class="hint">' + esc(name) + ": " + opp.n_games + " of their games " + esc(W.window) + " (" +
+      opp.head_to_head + " vs Cloud9), weight w = " + opp.weight + " on their own pick-or-ban rate, " +
+      (Math.round((1 - opp.weight) * 1000) / 1000) + " on the general list. Source: " + esc(W.source) + ".</p>";
+    h += '<div class="cards">' +
+      '<div class="card">Tailored plan vs ' + esc(name) + "<b>" + fmt(pay.tailored_value) + "</b></div>" +
+      '<div class="card">Generic plan vs ' + esc(name) + "<b>" + fmt(pay.generic_value_vs_opponent) + "</b></div>" +
+      '<div class="card">Gain from scouting<b>' + sign + pay.gain.toFixed(3) + "</b></div>" +
+      '<div class="card">Slots changed<b>' + pay.changed_slots.length + "</b></div></div>";
+    h += '<p class="hint">Tailored vs generic plan value, both scored against this opponent\'s threats' +
+      (fresh0 ? "" : " (remaining games only, from the current score and burned champions)") + ".";
+    if (gain < 0) h += " The tailored plan can trail slightly here: with pools this large the mid–jungle / bot–support pair step falls back to a local search, the same as in Python.";
+    h += "</p>";
+    h += "<h3>Slots that changed</h3>" + (pay.changed_slots.length
+      ? '<div class="moves">' + pay.changed_slots.map(c => '<span class="chip">G' + c.game + " " + c.role + ": " +
+        esc(c.generic || "—") + " → <b>" + esc(c.tailored) + "</b></span>").join("") + "</div>"
+      : '<span class="hint">none — the generic plan already fits this opponent</span>');
+    h += "<h3>Our pool champions whose threat moved most</h3>" + (moves.length
+      ? '<div class="moves">' + moves.slice(0, 10).map(m => '<span class="chip">' + esc(m.champion) + " " + pct(m.general) +
+        " → <b>" + pct(m.vs_opponent) + "</b> <small>(" + esc(name) + " pick/ban " + pct(m.opponent_rate) + ")</small></span>").join("") + "</div>"
+      : '<span class="hint">no pool champion moved by 5 points or more</span>');
+    $("scout").innerHTML = h;
+  }
+
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -80,6 +143,7 @@
     const hitAt = {};
     for (const h of (res.synergies || [])) hitAt[h.game + ":" + h.roles] = h;
 
+    renderScout(o);
     $("summary").innerHTML = over ? "" :
       '<div class="card">Planned series value<b>' + fmt(res.expectedValue) + '</b></div>' +
       '<div class="card">"Best pick now" greedy<b>' + fmt(greedy) + '</b></div>' +
@@ -137,7 +201,8 @@
     if ($("footNote")) {
       const model = " Model: weight = P(game played) × P(still open | side) × (value + side bonus). On blue only the ban half of a threat applies (you can first-pick after bans); on red the full threat applies. Each champion used at most once; solved exactly.";
       $("footNote").textContent = (S.source === "cloud9"
-        ? "Cloud9 late-2026 estimate from Leaguepedia Cargo (39 games since 2026-08-01)."
+        ? "Cloud9 late-2026 estimate from Leaguepedia Cargo (39 games since 2026-08-01)." +
+          (S.opponent ? " Threats tailored to " + short(S.opponent) + "." : "")
         : "Fictional demo data.") + model;
     }
 
@@ -179,10 +244,18 @@
   if ($("sides")) $("sides").onchange = e => { S.sides = e.target.value; render(); };
   $("reset").onclick = () => { S.score = [0, 0]; S.burned = []; render(); };
   $("loadDemo").onclick = () => { S = fresh(DEMO, "demo"); render(); };
+  if ($("opponent")) {
+    for (const name of Object.keys(OPP)) {
+      const opt = document.createElement("option");
+      opt.value = name; opt.textContent = short(name) + " (" + OPP[name].n_games + " games, w " + OPP[name].weight + ")";
+      $("opponent").appendChild(opt);
+    }
+    $("opponent").onchange = e => chooseOpponent(e.target.value);
+  }
   if ($("loadCloud9")) $("loadCloud9").onclick = () => {
-    const T = window.CLOUD9_TEAM;
-    if (!T || !T.pools) { alert("Cloud9 estimate failed to load."); return; }
-    S = fresh({ pools: T.pools, threats: T.threats, synergies: T.synergies, sides: T.sides || "alternate", side_prefs: T.side_prefs || { first_pick: {}, counter: {} } }, "cloud9");
+    const base = cloud9Base();
+    if (!base) { alert("Cloud9 estimate failed to load."); return; }
+    S = fresh(base, "cloud9");
     render();
   };
   $("exportPlan").onclick = exportMd;
@@ -196,8 +269,16 @@
       if (d.sides !== undefined) S.sides = d.sides;
       if (d.side_prefs !== undefined) S.side_prefs = d.side_prefs;
       S.source = d.team === "Cloud9" ? "cloud9" : "custom";
+      S.opponent = null; S.general_threats = null;
       $("jsonErr").textContent = ""; render();
     } catch (err) { $("jsonErr").textContent = err.message; }
   };
-  render();
+  // Deep link: index.html#opponent=Team%20Liquid loads Cloud9 tailored to that team.
+  const m = /(?:^#|&)opponent=([^&]+)/.exec(location.hash || "");
+  if (m && OPP[decodeURIComponent(m[1])] && cloud9Base()) {
+    S = fresh(cloud9Base(), "cloud9");
+    chooseOpponent(decodeURIComponent(m[1]));
+  } else {
+    render();
+  }
 })();
