@@ -67,4 +67,4 @@ python, numpy, scipy, javascript, html, qodana, junie, grid, leaguepedia, oracle
 
 ## Links
 - Repo: https://github.com/whhhh1500/cloud9-skylimit (make public before submitting)
-- Demo video: TODO (≤3 min)
+- Demo video: [docs/fearless_ledger_demo.mp4](fearless_ledger_demo.mp4) (2:13, silent, English captions). Upload this file to YouTube or Devpost before submitting; the repo copy is the master.

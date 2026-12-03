@@ -125,6 +125,10 @@ against a different plan, overlap with Cloud9's real picks is low for both polic
 knows champions already played), and 32 series from one team is a small sample. Full table, unavailable
 reasons and per-series rows: [`examples/backtest_cloud9.md`](examples/backtest_cloud9.md).
 
+## Demo video
+
+A 2-minute 13-second silent walkthrough of the web UI (Cloud9 2026 late-split plan, Team Liquid scouting, mid-series re-plan after a burned pick, and the walk-forward backtest numbers) is in [docs/fearless_ledger_demo.mp4](docs/fearless_ledger_demo.mp4).
+
 ## Web UI (no install)
 
 `web/` is a dependency-free single page: `cd web && python3 -m http.server` and open
