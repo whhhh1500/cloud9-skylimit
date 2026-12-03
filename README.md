@@ -127,7 +127,7 @@ reasons and per-series rows: [`examples/backtest_cloud9.md`](examples/backtest_c
 
 ## Demo video
 
-A 2-minute 13-second silent walkthrough of the web UI (Cloud9 2026 late-split plan, Team Liquid scouting, mid-series re-plan after a burned pick, and the walk-forward backtest numbers) is in [docs/fearless_ledger_demo.mp4](docs/fearless_ledger_demo.mp4).
+A 2-minute 15-second silent walkthrough (English captions in a bar below the page; re-record with `python3 scripts/record_demo.py`) of the web UI (Cloud9 2026 late-split plan, Team Liquid scouting, mid-series re-plan after a burned pick, and the walk-forward backtest numbers) is in [docs/fearless_ledger_demo.mp4](docs/fearless_ledger_demo.mp4).
 
 ## Web UI (no install)
 
