@@ -55,4 +55,24 @@ scanned for tokens and secrets; an email address and HTTP trace-id header values
 before commit. A first attempt at 14:26 UTC+8 exited immediately because of an invalid
 `--trust-project` flag; that run's logs are kept too.
 
+### Second Junie task: CLI input validation (feature)
+
+Date: 2026-12-03 15:26 UTC+8, same CLI and flags, session file
+[`junie/session-20261203-1526.jsonl`](junie/session-20261203-1526.jsonl), prompt in
+[`junie/task-20261203-1526.txt`](junie/task-20261203-1526.txt).
+
+The task asked Junie to replace raw tracebacks in the planner CLI with clear one-line errors. Junie added
+`validate_inputs()` to `fearless_ledger/cli.py`, which checks for: a missing file or bad JSON, a missing or empty `pools`,
+`--burned` champions that are in no pool (with a `difflib` suggestion), `--best-of` not in {1, 3, 5},
+`--p-win` outside (0, 1), and `--next-game` outside 1..best-of. It also wrote `tests/test_cli_validation.py`. Valid inputs behave
+as before (`examples/demo_team.json` exits 0). A manual check after the run:
+
+```
+$ python -m fearless_ledger.cli examples/demo_team.json --burned Ahrri
+Error: unknown champion(s) in --burned: 'Ahrri' (did you mean 'Ahri'?)   # exit 1
+```
+
+`python3 -m pytest -q`: **61 passed**. We reviewed the diff before committing it (commit `8258990`). We masked HTTP trace-id values
+in the CLI logs, and the logs contain no emails or tokens.
+
 PyCharm project (`.idea`) evidence is still optional and is not in this commit.
