@@ -1,0 +1,10 @@
+2026-12-03 14:20:52.158 [main] INFO  c.i.m.l.matterhorn.configuration.Env - Environment: com.intellij.ml.llm.matterhorn.configuration.env.JunieCliRelease
+2026-12-03 14:20:52.194 [main] INFO  JunieRunner - 
+
+
+
+
+================================================================================
+Started Junie 26.9.7 (3110.7) with args: --version
+2026-12-03 14:20:52.194 [main] INFO  JunieRunner - user.dir: /workspace/earn/jbtools/junie
+2026-12-03 14:20:52.286 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: JunieCli.run begins at JVM uptime 548 ms

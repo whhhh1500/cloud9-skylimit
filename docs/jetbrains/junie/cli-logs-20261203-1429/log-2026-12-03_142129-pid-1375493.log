@@ -1,0 +1,123 @@
+2026-12-03 14:21:29.889 [main] INFO  c.i.m.l.matterhorn.configuration.Env - Environment: com.intellij.ml.llm.matterhorn.configuration.env.JunieCliRelease
+2026-12-03 14:21:29.916 [main] INFO  JunieRunner - 
+
+
+
+
+================================================================================
+Started Junie 26.9.7 (3110.7) with args: --skip-update-check
+2026-12-03 14:21:29.917 [main] INFO  JunieRunner - user.dir: /workspace/earn/cloud9-skylimit
+2026-12-03 14:21:29.999 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: JunieCli.run begins at JVM uptime 429 ms
+2026-12-03 14:21:30.041 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: appInstance (terminal) ready at JVM uptime 471 ms
+2026-12-03 14:21:30.042 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Project directory is not specified, using /workspace/earn/cloud9-skylimit as a project directory
+2026-12-03 14:21:30.046 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Caching directory is not specified, using /home/box/.junie as a working directory
+2026-12-03 14:21:30.047 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Folders to be used: Folders(workDir=/home/box/.junie, matterhornCaches=/home/box/.junie, junieHome=/home/box/.junie)
+2026-12-03 14:21:30.203 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: runSetup ready at JVM uptime 632 ms
+2026-12-03 14:21:30.204 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Local-model availability: Unsupported
+2026-12-03 14:21:30.225 [main] INFO  c.i.m.l.m.e.a.c.s.s.JunieSettings - Settings refreshed from disk
+2026-12-03 14:21:30.314 [DefaultDispatcher-worker-1] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=environment properties=ci_environment=null, junie_product=CLI, execution_mode=Interactive, agent_mode=Unspecified, install_tag=null, device=Linux, device_os_version=6.12.113+, device_arch=amd64
+2026-12-03 14:21:30.455 [main] INFO  ACP - ACP[auth-init]: secureStorage=FallbackFileStorage secureStorageAvailable=true startupCreds=Missing
+2026-12-03 14:21:30.473 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: application ready at JVM uptime 902 ms
+2026-12-03 14:21:30.476 [JunieMain] INFO  AutoUpdateService - Update check skipped (disabled explicitly)
+2026-12-03 14:21:30.493 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.h.i.JunieHostInteractive - Startup: host execute begins at JVM uptime 922 ms
+2026-12-03 14:21:30.498 [DefaultDispatcher-worker-6] INFO  JunieProject - Startup: createJunieProject/effectiveConfig at +1 ms
+2026-12-03 14:21:30.502 [DefaultDispatcher-worker-8] INFO  JunieProject - Trace: creating discoveryService
+2026-12-03 14:21:30.505 [DefaultDispatcher-worker-6] INFO  JunieProject - Trace: creating profilesService
+2026-12-03 14:21:30.509 [DefaultDispatcher-worker-6] INFO  JunieProject - Startup: createJunieProject/profilesService at +13 ms
+2026-12-03 14:21:30.514 [DefaultDispatcher-worker-6] INFO  JunieProject - Trace: creating settingsState
+2026-12-03 14:21:30.525 [DefaultDispatcher-worker-6] INFO  JunieProject - Trace: creating ingrazzioAuthService
+2026-12-03 14:21:30.538 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.t.a.s.ModelsState - ACP[model-select]: currentModelOption=null effectiveProvider=null modelInSettings=null providerInSettings=null resolvedModelParameter=null providerParameter=null selected=null available=
+2026-12-03 14:21:30.540 [JunieMain] INFO  AutoUpdateService - UpdateEnv changed, re-checking for updates
+2026-12-03 14:21:30.540 [JunieMain] INFO  AutoUpdateService - Update check skipped (disabled explicitly)
+2026-12-03 14:21:30.540 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=brave_mode_switched properties=value=AUTO, initial=true
+2026-12-03 14:21:30.541 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=ide_integration_switched properties=value=true, initial=true
+2026-12-03 14:21:30.543 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=tui_rendering_mode_switched properties=value=FULLSCREEN, initial=true
+2026-12-03 14:21:30.543 [DefaultDispatcher-worker-8] INFO  c.i.m.l.m.e.a.c.s.i.JuniePluginDiscoveryService - Detected running JetBrains IDEs:
+  Installed IDEs (0):
+  Running IDEs (0):
+
+2026-12-03 14:21:30.543 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - selectedModelProvider not ready yet, emitting ProxyState.Progressing
+2026-12-03 14:21:30.545 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - AuthData
+2026-12-03 14:21:30.548 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - Progressing
+2026-12-03 14:21:30.552 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - no provider for the selected model (model=null, provider=null)
+2026-12-03 14:21:30.555 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.i.r.IdeConnectionManager - No matching alive IDE found for directory: /workspace/earn/cloud9-skylimit
+2026-12-03 14:21:30.611 [JunieMain] INFO  c.i.m.l.m.c.analytics.fus.FusConfig - FUS config loaded successfully
+2026-12-03 14:21:30.706 [DefaultDispatcher-worker-5] INFO  c.i.m.l.m.e.a.c.s.m.CliMcpConfigService - McpConfigService initialized with projectRoot=/workspace/earn/cloud9-skylimit, junieHome=/home/box/.junie
+2026-12-03 14:21:30.713 [DefaultDispatcher-worker-5] INFO  JunieProject - Startup: createJunieProject/projectConfigContext at +217 ms
+2026-12-03 14:21:30.719 [JunieMain] INFO  CliMcpClientService - No MCP servers configured
+2026-12-03 14:21:30.720 [JunieMain] INFO  CliMcpClientService - reloadConfigs: configs=[], tracked=[], internal=[]
+2026-12-03 14:21:30.721 [DefaultDispatcher-worker-5] INFO  JunieProject - Startup: createJunieProject/allServicesBuilt at +225 ms
+2026-12-03 14:21:30.765 [JunieMain] INFO  JunieProject - Startup: createJunieProject/sessionState at +269 ms
+2026-12-03 14:21:30.795 [JunieMain] INFO  c.i.m.l.m.c.a.fus.FusMetadata - FUS metadata storage initialized
+2026-12-03 14:21:30.813 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Started monitoring process latch files in /home/box/.junie/processes
+2026-12-03 14:21:30.892 [JunieMain] INFO  ReleaseNotesService - Version hasn't changed, skipping release notes
+2026-12-03 14:21:30.896 [JunieMain] INFO  c.i.m.l.m.c.analytics.fus.FusConfig - FUS config updated
+2026-12-03 14:21:30.907 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.f.ComposeTerminalRunner - [tui-env] terminal=tmux-256color grid=220x60 sync2026=true hyperlinks=true kitty=false shiftEnter=false notifications=None
+2026-12-03 14:21:30.917 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Writing process latch file: /home/box/.junie/processes/1375493-session-261203-142130-or2w-abcbd1aac2d7.json
+2026-12-03 14:21:30.919 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Registered process latch for session session-261203-142130-or2w at /home/box/.junie/processes/1375493-session-261203-142130-or2w-abcbd1aac2d7.json
+2026-12-03 14:21:30.943 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.utils.FileIndex - FileIndex starting for project
+2026-12-03 14:21:30.973 [FileIndexThread] INFO  c.i.m.l.m.e.a.c.s.utils.FileIndex - Index build completed in 28ms, indexed 65 paths
+2026-12-03 14:21:30.976 [DefaultDispatcher-worker-4] INFO  c.i.m.l.m.e.a.c.s.s.JunieSettings - Settings saved to disk
+2026-12-03 14:21:30.976 [DirectoryWatcher-CliMcpClientService] INFO  CliMcpClientService - reloadConfigs: configs=[], tracked=[], internal=[]
+2026-12-03 14:21:30.978 [JunieMain] INFO  OnboardingNavigationServiceImpl - checkModelsAndNavigate called, fromAppStartup=true, skipOnboarding=false, afterLogin=false
+2026-12-03 14:21:30.992 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.i.v.IdeConnectionMonitor - Rendering IDE connection state: com.intellij.ml.llm.matterhorn.ej.app.cli.standalone.ide.rpc.IdeConnectionUiState$NoIde@619b957f
+2026-12-03 14:21:31.015 [DefaultDispatcher-worker-13] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:21:31.051 [DefaultDispatcher-worker-14] INFO  c.i.m.l.m.e.a.c.s.u.MermaidRenderService - Mermaid-ascii warm-up completed in 75 ms
+2026-12-03 14:21:31.173 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.f.ComposeTerminalRunner - Startup: first frame rendered at JVM uptime 1603 ms
+2026-12-03 14:21:31.216 [DefaultDispatcher-worker-14] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:21:31.261 [JunieMain] INFO  c.i.m.l.m.c.a.fus.FusMetadata - FUS metadata updated
+2026-12-03 14:21:46.353 [JunieMain] INFO  OnboardingNavigationServiceImpl - checkModelsAndNavigate called, fromAppStartup=true, skipOnboarding=false, afterLogin=false
+2026-12-03 14:21:46.355 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.s.JunieSettings - Settings saved to disk
+2026-12-03 14:21:46.355 [DirectoryWatcher-CliMcpClientService] INFO  CliMcpClientService - reloadConfigs: configs=[], tracked=[], internal=[]
+2026-12-03 14:21:46.379 [ComposeMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=account_shown properties=shown_items=SIGN_IN_WITH_JUNIE_ACCOUNT,JETBRAINS_ENTERPRISE,TOKEN,BYOK,CUSTOM_ENDPOINTS
+2026-12-03 14:21:46.556 [DefaultDispatcher-worker-12] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:21:53.357 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=account_menu_item_selected properties=item=SIGN_IN_WITH_JUNIE_ACCOUNT, byok_provider=null, custom_endpoint=null
+2026-12-03 14:22:01.097 [DefaultDispatcher-worker-6] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:22:30.910 [DefaultDispatcher-worker-12] INFO  c.i.m.l.m.e.a.c.s.f.TuiPerfMonitor - [tui-perf] frames=204 p50=8 p95=16 max=96ms | compose n=405 p95=1 max=52ms | write p95=8 max=18ms | static rebuilds=200 maxRebuild=38ms recreates=0 appends=0 maxAppend=0ms | doc=19 grid=220x60
+2026-12-03 14:22:31.097 [DefaultDispatcher-worker-12] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:23:01.098 [DefaultDispatcher-worker-6] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:23:31.098 [DefaultDispatcher-worker-5] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:24:01.099 [DefaultDispatcher-worker-1] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:24:31.102 [DefaultDispatcher-worker-3] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:25:01.102 [DefaultDispatcher-worker-4] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:25:31.102 [DefaultDispatcher-worker-5] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:26:01.103 [DefaultDispatcher-worker-3] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:26:11.339 [ComposeMain] INFO  c.i.m.l.m.e.a.c.s.t.a.a.JunieAuthStateImpl - JBA Successfully logged in
+2026-12-03 14:26:11.340 [DirectoryWatcher-CliMcpClientService] INFO  CliMcpClientService - reloadConfigs: configs=[], tracked=[], internal=[]
+2026-12-03 14:26:11.340 [ComposeMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=account_logged_in properties=method=JETBRAINS_ACCOUNT, byok_provider=null
+2026-12-03 14:26:11.341 [ComposeMain] INFO  OnboardingNavigationServiceImpl - checkModelsAndNavigate called, fromAppStartup=true, skipOnboarding=false, afterLogin=true
+2026-12-03 14:26:11.341 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - Progressing
+2026-12-03 14:26:11.341 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - no provider for the selected model (model=null, provider=null)
+2026-12-03 14:26:11.347 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.t.a.s.ModelsState - ACP[model-select]: currentModelOption=null effectiveProvider=null modelInSettings=null providerInSettings=null resolvedModelParameter=null providerParameter=null selected=null available=
+2026-12-03 14:26:11.348 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.t.a.s.ModelsState - ACP[model-select]: currentModelOption=null effectiveProvider=null modelInSettings=null providerInSettings=null resolvedModelParameter=null providerParameter=null selected=null/gemini-3.7-flash available=null/gemini-3.7-flash,null/claude-fable-5,null/claude-fable-5-1,null/claude-opus-4-6,null/claude-opus-4-7,null/claude-opus-4-8,null/claude-opus-5,null/claude-sonnet-4-6,null/claude-sonnet-5,null/gemini-3-flash-preview,null/gemini-3.1-flash-lite,null/gemini-3.1-pro-preview,null/gemini-3.5-flash-lite,null/gemini-3.6-flash,null/gemini-3.8-flash,null/gpt-5-2025-08-07,null/gpt-5.2-2025-12-11,null/gpt-5.3-codex,null/gpt-5.4,null/gpt-5.5,null/gpt-5.6-luna,null/gpt-5.6-sol,null/gpt-5.6-terra,null/gpt-6-astra,null/grok-4.3,null/grok-4.5,null/grok-4.6
+2026-12-03 14:26:11.356 [JunieMain] INFO  AutoUpdateService - UpdateEnv changed, re-checking for updates
+2026-12-03 14:26:11.356 [JunieMain] INFO  AutoUpdateService - Update check skipped (disabled explicitly)
+2026-12-03 14:26:11.362 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - AuthData
+2026-12-03 14:26:11.362 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - Progressing
+2026-12-03 14:26:11.367 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - JetBrains provider: useAcpCredentials=false (isProxyAuthorised=false, hasEAPLicenseAgreement=false, clientJbAiInfo=com.jetbrains.junie.activation.api.ClientJbAiInfo$NotAvailable@3e772e8) → JUNP (Ingrazzio or Enterprise)
+2026-12-03 14:26:11.367 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - resolving JetBrains proxy: credentials=OAuthToken
+2026-12-03 14:26:11.367 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - using Ingrazzio proxy
+2026-12-03 14:26:11.367 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - Ingrazzio access interactive
+2026-12-03 14:26:11.367 [JunieMain] INFO  c.jetbrains.emitIngrazzioInteractive - Progressing with saved credentials
+2026-12-03 14:26:11.373 [JunieMain] INFO  c.j.emitIngrazzioLoggedInState - Logged in
+2026-12-03 14:26:11.379 [DefaultDispatcher-worker-6] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=login
+2026-12-03 14:26:11.538 [DefaultDispatcher-worker-6] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:26:11.979 [JunieMain] INFO  MatterhornHttpClientService - <<< Response Header: x-ingrazzio-trace-id: [REDACTED_TRACE]
+2026-12-03 14:26:11.986 [JunieMain] INFO  c.jetbrains.refreshIngrazzioAuthInfo - Ingrazzio access reset: 
+2026-12-03 14:26:12.471 [DefaultDispatcher-worker-6] INFO  MatterhornHttpClientService - <<< Response Header: x-ingrazzio-trace-id: [REDACTED_TRACE]
+2026-12-03 14:26:12.474 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=license_updated properties=license_type=AIPU
+2026-12-03 14:26:12.592 [JunieMain] INFO  MatterhornHttpClientService - <<< Response Header: x-ingrazzio-trace-id: [REDACTED_TRACE]
+2026-12-03 14:26:12.780 [JunieMain] INFO  MatterhornHttpClientService - <<< Response Header: x-ingrazzio-trace-id: [REDACTED_TRACE]
+2026-12-03 14:26:30.912 [DefaultDispatcher-worker-8] INFO  c.i.m.l.m.e.a.c.s.f.TuiPerfMonitor - [tui-perf] frames=2 p50=16 p95=16 max=32ms | compose n=2 p95=1 max=11ms | write p95=8 max=9ms | static rebuilds=1 maxRebuild=7ms recreates=0 appends=0 maxAppend=0ms | doc=31 grid=220x60
+2026-12-03 14:26:31.103 [DefaultDispatcher-worker-6] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 1 total (1 own, 0 from disk)
+2026-12-03 14:26:44.975 [DefaultDispatcher-worker-2] ERROR c.i.m.l.m.e.a.c.s.f.ComposeTerminalRunner - Terminal input closed:
+java.io.IOException: Input/output error
+	at java.base/java.io.FileInputStream.read0(Native Method)
+	at java.base/java.io.FileInputStream.implRead(FileInputStream.java:287)
+	at java.base/java.io.FileInputStream.read(FileInputStream.java:277)
+	at java.base/java.io.FilterInputStream.read(FilterInputStream.java:71)
+	at java.base/java.io.FilterInputStream.read(FilterInputStream.java:71)
+	at org.jline.terminal.impl.SignalInterceptingInputStream.read(SignalInterceptingInputStream.java:42)
+	at org.jline.utils.PumpThread.runLoop(PumpThread.java:100)
+	at org.jline.utils.NonBlockingInputStreamImpl.run(NonBlockingInputStreamImpl.java:152)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

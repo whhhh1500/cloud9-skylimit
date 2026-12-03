@@ -190,10 +190,12 @@ random series in `tests/test_web_parity.py`, and on the real Cloud9 estimate in 
   found **18 problems** (4 high, 14 moderate). The real ones were 3 unreachable-code blocks, 7 shadowed
   names and 3 redundant parentheses. **13 were fixed**, and a re-run shows **5 remaining**: math-style
   matrix names, an intentionally unused baseline parameter and a `scipy-stubs` suggestion, each kept
-  with a stated reason. All 38 tests pass after the fixes. Reports (SARIF) and a summary are in
+  with a stated reason. All 38 tests passed after the fixes; the suite is now 42 after the Junie tests below. Reports (SARIF) and a summary are in
   [`docs/jetbrains/`](docs/jetbrains/). `qodana.yaml` makes the run reproducible.
-- **PyCharm / Junie (AI workflow):** evidence still to be added. It will be committed (`.idea`, `.junie`)
-  once the JetBrains All Products Pack trial for the hackathon is active.
+- **JetBrains Junie CLI** 26.9.7 (build 3110.7) wrote `tests/test_junie_coverage.py`, covering two
+  previously untested public functions (`replan_after_game` and `iter_games`). The full suite is
+  **42 passed**. Task prompt, session log and pytest output are in
+  [`docs/jetbrains/junie/`](docs/jetbrains/junie/). See [`docs/jetbrains/README.md`](docs/jetbrains/README.md).
 
 ## License
 

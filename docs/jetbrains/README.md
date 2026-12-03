@@ -33,4 +33,26 @@ qodana scan -i . --linter qodana-python-community --within-docker false
 The per-inspection timing tables Qodana produced are kept as CSV:
 [before](qodana-before-inspections.csv), [after](qodana-after-inspections.csv).
 
-JetBrains IDE (PyCharm) and Junie usage evidence is still to be added. See the main README.
+## Junie CLI (AI workflow)
+
+**Tool:** JetBrains Junie CLI 26.9.7 (build 3110.7), authenticated with a JetBrains account.
+Date: 2026-12-03 (UTC+8). Non-interactive run:
+
+```
+junie --skip-update-check --project=. --share-anonymous-statistics=false \
+  --output-format=json-stream --json-output-file=docs/jetbrains/junie/session-20261203-1429.jsonl \
+  --task="..."
+```
+
+The task asked Junie to find public `fearless_ledger` functions with no unit-test coverage and add
+focused tests in `tests/test_junie_coverage.py`. Junie identified `replan_after_game` and
+`iter_games`, wrote four tests (mid-series replan / burn exclusion / reach and sides; GRID history
+fixture plus role/alias/input-shape normalization for `iter_games`), and did not change package code.
+
+`python3 -m pytest -q`: **42 passed** in about 115s (38 existing + 4 new). Session evidence is in
+[`junie/`](junie/) (task prompt, stdout, pytest log, JSONL session, CLI logs). CLI logs were
+scanned for tokens and secrets; an email address and HTTP trace-id header values were redacted
+before commit. A first attempt at 14:26 UTC+8 exited immediately because of an invalid
+`--trust-project` flag; that run's logs are kept too.
+
+PyCharm project (`.idea`) evidence is still optional and is not in this commit.

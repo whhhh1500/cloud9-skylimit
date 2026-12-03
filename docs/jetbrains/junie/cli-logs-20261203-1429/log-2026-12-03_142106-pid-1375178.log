@@ -1,0 +1,59 @@
+2026-12-03 14:21:06.713 [main] INFO  c.i.m.l.matterhorn.configuration.Env - Environment: com.intellij.ml.llm.matterhorn.configuration.env.JunieCliRelease
+2026-12-03 14:21:06.736 [main] INFO  JunieRunner - 
+
+
+
+
+================================================================================
+Started Junie 26.9.7 (3110.7) with args: --skip-update-check
+2026-12-03 14:21:06.737 [main] INFO  JunieRunner - user.dir: /workspace/earn/cloud9-skylimit
+2026-12-03 14:21:06.808 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: JunieCli.run begins at JVM uptime 393 ms
+2026-12-03 14:21:06.822 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: appInstance (terminal) ready at JVM uptime 407 ms
+2026-12-03 14:21:06.822 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Project directory is not specified, using /workspace/earn/cloud9-skylimit as a project directory
+2026-12-03 14:21:06.825 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Caching directory is not specified, using /home/box/.junie as a working directory
+2026-12-03 14:21:06.825 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Folders to be used: Folders(workDir=/home/box/.junie, matterhornCaches=/home/box/.junie, junieHome=/home/box/.junie)
+2026-12-03 14:21:06.966 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: runSetup ready at JVM uptime 551 ms
+2026-12-03 14:21:06.967 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Local-model availability: Unsupported
+2026-12-03 14:21:06.975 [main] INFO  c.i.m.l.m.e.a.c.s.s.JunieSettings - Settings refreshed from disk
+2026-12-03 14:21:07.054 [DefaultDispatcher-worker-2] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=environment properties=ci_environment=null, junie_product=CLI, execution_mode=Interactive, agent_mode=Unspecified, install_tag=null, device=Linux, device_os_version=6.12.113+, device_arch=amd64
+2026-12-03 14:21:07.171 [main] INFO  ACP - ACP[auth-init]: secureStorage=FallbackFileStorage secureStorageAvailable=true startupCreds=Missing
+2026-12-03 14:21:07.185 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: application ready at JVM uptime 770 ms
+2026-12-03 14:21:07.188 [JunieMain] INFO  AutoUpdateService - Update check skipped (disabled explicitly)
+2026-12-03 14:21:07.200 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.h.i.JunieHostInteractive - Startup: host execute begins at JVM uptime 784 ms
+2026-12-03 14:21:07.205 [DefaultDispatcher-worker-7] INFO  JunieProject - Startup: createJunieProject/effectiveConfig at +1 ms
+2026-12-03 14:21:07.208 [DefaultDispatcher-worker-4] INFO  JunieProject - Trace: creating discoveryService
+2026-12-03 14:21:07.209 [DefaultDispatcher-worker-7] INFO  JunieProject - Trace: creating profilesService
+2026-12-03 14:21:07.213 [DefaultDispatcher-worker-7] INFO  JunieProject - Startup: createJunieProject/profilesService at +10 ms
+2026-12-03 14:21:07.217 [DefaultDispatcher-worker-7] INFO  JunieProject - Trace: creating settingsState
+2026-12-03 14:21:07.222 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.s.JunieSettings - Settings saved to disk
+2026-12-03 14:21:07.225 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.s.JunieSettings - Settings saved to disk
+2026-12-03 14:21:07.227 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.s.JunieSettings - Settings saved to disk
+2026-12-03 14:21:07.228 [DefaultDispatcher-worker-7] INFO  JunieProject - Trace: creating ingrazzioAuthService
+2026-12-03 14:21:07.244 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=brave_mode_switched properties=value=AUTO, initial=true
+2026-12-03 14:21:07.245 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=ide_integration_switched properties=value=true, initial=true
+2026-12-03 14:21:07.245 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=tui_rendering_mode_switched properties=value=FULLSCREEN, initial=true
+2026-12-03 14:21:07.247 [JunieMain] INFO  AutoUpdateService - UpdateEnv changed, re-checking for updates
+2026-12-03 14:21:07.247 [JunieMain] INFO  AutoUpdateService - Update check skipped (disabled explicitly)
+2026-12-03 14:21:07.250 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - selectedModelProvider not ready yet, emitting ProxyState.Progressing
+2026-12-03 14:21:07.251 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.i.r.IdeConnectionManager - No matching alive IDE found for directory: /workspace/earn/cloud9-skylimit
+2026-12-03 14:21:07.251 [DefaultDispatcher-worker-4] INFO  c.i.m.l.m.e.a.c.s.i.JuniePluginDiscoveryService - Detected running JetBrains IDEs:
+  Installed IDEs (0):
+  Running IDEs (0):
+
+2026-12-03 14:21:07.251 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.i.r.IdeConnectionManager - No matching alive IDE found for directory: /workspace/earn/cloud9-skylimit
+2026-12-03 14:21:07.252 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.t.a.s.ModelsState - ACP[model-select]: currentModelOption=null effectiveProvider=null modelInSettings=null providerInSettings=null resolvedModelParameter=null providerParameter=null selected=null available=
+2026-12-03 14:21:07.253 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - AuthData
+2026-12-03 14:21:07.255 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - Progressing
+2026-12-03 14:21:07.257 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - no provider for the selected model (model=null, provider=null)
+2026-12-03 14:21:07.314 [JunieMain] INFO  c.i.m.l.m.c.analytics.fus.FusConfig - FUS config loaded successfully
+2026-12-03 14:21:07.409 [DefaultDispatcher-worker-3] INFO  c.i.m.l.m.e.a.c.s.m.CliMcpConfigService - McpConfigService initialized with projectRoot=/workspace/earn/cloud9-skylimit, junieHome=/home/box/.junie
+2026-12-03 14:21:07.416 [DefaultDispatcher-worker-3] INFO  JunieProject - Startup: createJunieProject/projectConfigContext at +213 ms
+2026-12-03 14:21:07.418 [JunieMain] INFO  CliMcpClientService - No MCP servers configured
+2026-12-03 14:21:07.423 [DefaultDispatcher-worker-3] INFO  JunieProject - Startup: createJunieProject/allServicesBuilt at +220 ms
+2026-12-03 14:21:07.432 [JunieMain] INFO  CliMcpClientService - reloadConfigs: configs=[], tracked=[], internal=[]
+2026-12-03 14:21:07.470 [JunieMain] INFO  JunieProject - Startup: createJunieProject/sessionState at +267 ms
+2026-12-03 14:21:07.492 [JunieMain] INFO  c.i.m.l.m.c.a.fus.FusMetadata - FUS metadata storage initialized
+2026-12-03 14:21:07.510 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Started monitoring process latch files in /home/box/.junie/processes
+2026-12-03 14:21:29.491 [JunieMain] INFO  ReleaseNotesService - First run, lastShownVersion is null, skipping release notes
+2026-12-03 14:21:29.493 [DirectoryWatcher-CliMcpClientService] INFO  CliMcpClientService - reloadConfigs: configs=[], tracked=[], internal=[]
+2026-12-03 14:21:29.495 [DefaultDispatcher-worker-7] INFO  c.i.m.l.m.e.a.c.s.w.JunieSessionsMonitorImpl - Refreshed sessions: 0 total (0 own, 0 from disk)
