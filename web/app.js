@@ -177,7 +177,7 @@
 
     if ($("staffBrief") && FB && !over) {
       const brief = FB.buildBrief(S.pools, o);
-      $("staffBrief").textContent = FB.renderMarkdown(brief);
+      $("staffBrief").innerHTML = FB.renderHtml(brief);  // escaped in brief.js
     } else if ($("staffBrief")) {
       $("staffBrief").textContent = over ? "Series finished." : "";
     }

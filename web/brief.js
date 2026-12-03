@@ -302,7 +302,60 @@
     return lines.join("\n");
   }
 
-  const api = { buildBrief, renderMarkdown, formatG, fmt, pct };
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  // Inline markdown on already-escaped text: only **bold** is used by renderMarkdown.
+  function inlineHtml(s) {
+    return escapeHtml(s).replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function splitRow(line) {
+    return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+  }
+
+  // Minimal, dependency-free Markdown -> HTML for the subset renderMarkdown emits
+  // (headings, paragraphs, "- " lists, pipe tables, **bold**). All text is HTML-escaped
+  // before any tag is added, so champion names / notes cannot inject markup.
+  function markdownToHtml(md) {
+    const lines = String(md).split("\n"), out = [];
+    let para = [], i = 0;
+    const flush = () => { if (para.length) { out.push("<p>" + para.map(inlineHtml).join("<br>") + "</p>"); para = []; } };
+    while (i < lines.length) {
+      const line = lines[i];
+      const h = /^(#{1,6}) (.*)$/.exec(line);
+      if (h) { flush(); const n = h[1].length; out.push("<h" + n + ">" + inlineHtml(h[2]) + "</h" + n + ">"); i++; continue; }
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|[\s|:-]+\|\s*$/.test(lines[i + 1])) {
+        flush();
+        const head = splitRow(line);
+        let html = "<table><thead><tr>" + head.map(c => "<th>" + inlineHtml(c) + "</th>").join("") + "</tr></thead><tbody>";
+        i += 2;
+        while (i < lines.length && /^\s*\|/.test(lines[i])) {
+          html += "<tr>" + splitRow(lines[i]).map(c => "<td>" + inlineHtml(c) + "</td>").join("") + "</tr>";
+          i++;
+        }
+        out.push(html + "</tbody></table>");
+        continue;
+      }
+      if (/^- /.test(line)) {
+        flush();
+        const items = [];
+        while (i < lines.length && /^- /.test(lines[i])) { items.push("<li>" + inlineHtml(lines[i].slice(2)) + "</li>"); i++; }
+        out.push("<ul>" + items.join("") + "</ul>");
+        continue;
+      }
+      if (!line.trim()) { flush(); i++; continue; }
+      para.push(line); i++;
+    }
+    flush();
+    return out.join("\n");
+  }
+
+  function renderHtml(b) { return markdownToHtml(renderMarkdown(b)); }
+
+  const api = { buildBrief, renderMarkdown, renderHtml, markdownToHtml, escapeHtml, formatG, fmt, pct };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FearlessBrief = api;
 })(typeof self !== "undefined" ? self : this);
