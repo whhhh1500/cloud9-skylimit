@@ -77,11 +77,11 @@ def iter_games(blob, team: str):
                     none = t
             if ours is None:
                 continue
-            def pack(t):
-                if not t:
+            def pack(side_obj):
+                if not side_obj:
                     return {"side": None, "won": False, "picks": {}, "bans": []}
                 picks = {}
-                for p in t.get("players") or []:
+                for p in side_obj.get("players") or []:
                     role = _norm_role(p.get("role"))
                     if role is None:
                         roles = p.get("roles")
@@ -92,16 +92,16 @@ def iter_games(blob, team: str):
                     champ = _norm_champ(p.get("character") or p.get("champion") or p.get("hero"))
                     if role and champ:
                         picks[role] = champ
-                bans = [_norm_champ(b) for b in (t.get("bans") or [])]
-                won = t.get("won")
+                bans = [_norm_champ(b) for b in (side_obj.get("bans") or [])]
+                won = side_obj.get("won")
                 if won is None:
-                    won = bool(t.get("winner") or t.get("score"))
+                    won = bool(side_obj.get("winner") or side_obj.get("score"))
                 return {
-                    "side": (str(t.get("side") or "")).strip().lower() or None,
+                    "side": (str(side_obj.get("side") or "")).strip().lower() or None,
                     "won": bool(won),
                     "picks": picks,
                     "bans": [b for b in bans if b],
-                    "name": str(t.get("name") or ""),
+                    "name": str(side_obj.get("name") or ""),
                 }
             yield pack(ours), pack(none)
 

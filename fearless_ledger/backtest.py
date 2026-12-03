@@ -72,7 +72,7 @@ def load_games(path_or_obj) -> list[dict]:
     for s in items:
         for g in s.get("games", [s] if "teams" in s else []):
             games.append(g)
-    games.sort(key=lambda g: (str(g.get("date") or ""), _game_no(g), str(g.get("id") or "")))
+    games.sort(key=lambda gm: (str(gm.get("date") or ""), _game_no(gm), str(gm.get("id") or "")))
     return games
 
 
@@ -128,7 +128,7 @@ def team_series(games: list[dict], team: str) -> list[dict]:
         s["games"].append(g)
     out = []
     for s in by.values():
-        s["games"].sort(key=lambda g: (_game_no(g), str(g.get("date") or "")))
+        s["games"].sort(key=lambda gm: (_game_no(gm), str(gm.get("date") or "")))
         wins = sum(1 for g in s["games"] if _side(g, team)[0].get("won"))
         losses = len(s["games"]) - wins
         s["score"] = (wins, losses)
@@ -136,7 +136,7 @@ def team_series(games: list[dict], team: str) -> list[dict]:
         s["best_of"] = max(1, 2 * top - 1)
         s["date"] = str(s["games"][0].get("date") or "")
         out.append(s)
-    out.sort(key=lambda s: (s["date"], s["key"]))
+    out.sort(key=lambda sr: (sr["date"], sr["key"]))
     return out
 
 
@@ -278,12 +278,12 @@ def backtest(games, team="Cloud9", since=None, until=None, min_prior=10,
 
 def wilson(k, n, z=1.96):
     if n == 0:
-        return (float("nan"), float("nan"))
+        return float("nan"), float("nan")
     p = k / n
     d = 1 + z * z / n
     c = (p + z * z / (2 * n)) / d
     h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return (round(c - h, 3), round(c + h, 3))
+    return round(c - h, 3), round(c + h, 3)
 
 
 def _pct(xs, q):

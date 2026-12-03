@@ -44,7 +44,6 @@ def main(argv=None):
 
     if not a.team and not a.from_grid and not a.from_wiki:
         ap.error("--team is required (or pass --from-grid TEAM / --from-wiki TEAM / --list-teams)")
-        return 2
 
     if a.from_grid:
         from .grid_client import fetch_team_history
@@ -60,7 +59,6 @@ def main(argv=None):
         from .oracles import load_oe_csv
         if not a.team:
             ap.error("--team is required with --from-oe")
-            return 2
         blob = load_oe_csv(
             a.from_oe, team=a.team, league=a.league, year=a.year, split=a.split,
             since=a.since, until=a.until, patch=a.patch,
@@ -69,7 +67,6 @@ def main(argv=None):
         blob = json.loads(Path(a.history).read_text())
     else:
         ap.error("give a history JSON file, --from-oe CSV, --from-wiki TEAM, or --from-grid TEAM")
-        return 2
 
     res = estimate(blob, a.team)
     if a.from_oe:

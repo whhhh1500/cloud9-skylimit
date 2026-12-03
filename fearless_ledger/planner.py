@@ -230,16 +230,16 @@ def _pair_assign(r1, r2, pools, games, reach, start_game, threats, used, bonus_m
     plan = {g: {**a1.get(g, {}), **a2.get(g, {})} for g in games}
 
     def score():
-        tot = 0.0
+        pair_total = 0.0
         for g in games:
             p = plan[g]
             if r1 in p:
-                tot += w(g, p[r1][0], r1)
+                pair_total += w(g, p[r1][0], r1)
             if r2 in p:
-                tot += w(g, p[r2][0], r2)
+                pair_total += w(g, p[r2][0], r2)
             if r1 in p and r2 in p:
-                tot += b(g, p[r1][0], p[r2][0])
-        return tot
+                pair_total += b(g, p[r1][0], p[r2][0])
+        return pair_total
 
     cur = score()
     improved = True
@@ -435,8 +435,8 @@ def suggest_bans(pools, result=None, threats=None, used=None, start_game=1,
     def pct(p):
         return str(int(round(float(p) * 100))) + "%"
 
-    def p_pick(c):
-        return _p_opponent_pick(threats.get(c, 0.0), next_side, ban_share)
+    def p_pick(champ):
+        return _p_opponent_pick(threats.get(champ, 0.0), next_side, ban_share)
 
     cands = []
     later_set = {c for c, _, _, _ in later}

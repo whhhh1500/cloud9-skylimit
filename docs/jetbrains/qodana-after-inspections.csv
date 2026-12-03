@@ -1,0 +1,101 @@
+Inspection ID;Inspection Group;Inspection Name;Inspection Language;Inspection Type;Absolute Time spent on Inspection, s;Percent of Time spent on Inspection;Problems Count;Times Inspection was Performed
+PyPep8;Python/Code style issues;PEP 8 coding style violation;Python;LOCAL;1.91;31.92%;0;32
+PyStringConversionWithoutDunderMethod;Python/General;String conversion without dunder method;Python;LOCAL;1.59;26.59%;0;12
+PyTypedDict;Python/Type hinting;Invalid TypedDict definition and usages;Python;LOCAL;0.68;11.43%;0;12
+PyUnresolvedReferences;Python/General;Unresolved references;Python;LOCAL;0.32;5.33%;22;12
+PySuspiciousBooleanCondition;Python/Asynchronous code;Using coroutine objects in boolean context;Python;LOCAL;0.23;3.82%;0;12
+PyDeprecation;Python/General;Deprecated function, class, or module;Python;LOCAL;0.20;3.40%;0;12
+PyTestUnpassedFixture;Python/Test frameworks;Fixture is not requested by test functions;Python;LOCAL;0.18;3.00%;0;12
+PyNoneFunctionAssignment;Python/General;Using function calls that don't return anything as values;Python;LOCAL;0.16;2.73%;0;12
+PyUnusedImports;Python/Unused symbols;Unused imports;Python;LOCAL;0.11;1.89%;0;12
+PySetFunctionToLiteral;Python/Code style issues;Function call can be replaced with set literal;Python;LOCAL;0.08;1.34%;0;12
+PyUnreachableCode;Python/Control flow issues;Unreachable code;Python;LOCAL;0.06;0.94%;0;12
+PyAsyncCall;Python/Asynchronous code;Missing 'await' in coroutine calls;Python;LOCAL;0.05;0.88%;0;12
+PyTypeHints;Python/Type hinting;Invalid type hints definitions and usages;Python;LOCAL;0.05;0.80%;0;12
+PyUnboundLocalVariable;Python/Control flow issues;Unbound local variables;Python;LOCAL;0.04;0.72%;0;12
+PySimplifyBooleanCheck;Python/Control flow issues;Redundant boolean variable check;Python;LOCAL;0.03;0.48%;0;12
+PyUnusedLocal;Python/Unused symbols;Unused local symbols;Python;LOCAL;0.03;0.43%;0;12
+PyCallingNonCallable;Python/General;Attempt to call a non-callable object;Python;LOCAL;0.02;0.38%;0;12
+PyLazyImport;Python/General;Invalid use of 'lazy' import;Python;LOCAL;0.02;0.35%;0;12
+PyProtocol;Python/Type hinting;Invalid protocol definitions and usages;Python;LOCAL;0.02;0.30%;0;12
+PyAbstractClass;Python/Class structure;Invalid abstract class definition and usages;Python;LOCAL;0.02;0.28%;0;12
+PyFinal;Python/Type hinting;Invalid usages of final classes, methods, and variables;Python;LOCAL;0.02;0.28%;0;12
+PyProtectedMember;Python/Class structure;Accessing a protected member of a class or a module;Python;LOCAL;0.01;0.21%;0;12
+PyUnhashable;Python/General;Unhashable values in dictionary keys and set elements;Python;LOCAL;0.01;0.18%;0;12
+PyUnusedFunction;Python/Unused symbols;Unused function;Python;LOCAL;0.01;0.18%;0;12
+PyStatementEffect;Python/Control flow issues;Statement has no effect;Python;LOCAL;0.01;0.16%;0;12
+PyNonOverlappingComparison;Python/Control flow issues;Comparison that is always True or always False;Python;LOCAL;0.01;0.16%;0;12
+CustomRegExpInspection;RegExp;Custom RegExp inspection;;LOCAL;0.01;0.15%;0;32
+PyPackageRequirements;Python/Packaging;Unsatisfied package requirements;none;LOCAL;0.01;0.13%;0;12
+PyInconsistentReturns;Python/Control flow issues;Inconsistent return statements;Python;LOCAL;0.01;0.10%;0;12
+PyByteLiteral;Python/General;A byte literal contains a non-ASCII character;Python;LOCAL;0.01;0.09%;0;12
+PyClassVar;Python/Type hinting;Invalid usage of ClassVar variables;Python;LOCAL;0.00;0.08%;0;12
+PyInconsistentIndentation;Python/General;Inconsistent indentation;Python;LOCAL;0.00;0.07%;0;12
+PyDivisionByZero;Python/General;Division by zero;Python;LOCAL;0.00;0.07%;0;12
+PyAssertType;Python/Type hinting;Violated 'typing.assert_type';Python;LOCAL;0.00;0.07%;0;12
+PyOverrides;Python/Type hinting;Invalid usage of @override;Python;LOCAL;0.00;0.07%;0;12
+PyInvalidEscapeSequence;Python/General;Invalid escape sequence;Python;LOCAL;0.00;0.06%;0;12
+PyDecorator;Python/General;Class-specific decorator is used outside the class;Python;LOCAL;0.00;0.06%;0;12
+PyComparisonWithNone;Python/Code style issues;Using equality operators to compare with None;Python;LOCAL;0.00;0.06%;0;12
+PyVariance;Python/Type hinting;Incorrect variance;Python;LOCAL;0.00;0.05%;0;12
+InjectedReferences;General;Injected references;;LOCAL;0.00;0.05%;0;4
+PyAssignmentToLoopOrWithParameter;Python/Assignment issues;Assignments to 'for' loop or 'with' statement parameter;Python;LOCAL;0.00;0.04%;0;12
+PyUnusedParameter;Python/Unused symbols;Unused parameter;Python;LOCAL;0.00;0.04%;1;12
+PyRedeclaration;Python/General;Redeclared names without usages;Python;LOCAL;0.00;0.04%;0;12
+PyPep8Naming;Python/Code style issues;PEP 8 naming convention violation;Python;LOCAL;0.00;0.04%;3;12
+PyNonAsciiChar;Python/General;File contains non-ASCII character;Python;LOCAL;0.00;0.03%;0;12
+PyMethodMayBeStatic;Python/Class structure;Method is not declared static;Python;LOCAL;0.00;0.03%;0;12
+PyStringFormat;Python/General;Errors in string formatting operations;Python;LOCAL;0.00;0.03%;0;12
+PyShadowingBuiltins;Python/General;Shadowing built-in names;Python;LOCAL;0.00;0.03%;0;12
+PyNewType;Python/Type hinting;Invalid usage of NewType;Python;LOCAL;0.00;0.03%;0;12
+PyTupleItemAssignment;Python/Assignment issues;Tuple item assignment is prohibited;Python;LOCAL;0.00;0.03%;0;12
+PyMethodFirstArgAssignment;Python/Assignment issues;Reassigning the first argument of a method;Python;LOCAL;0.00;0.03%;0;12
+PyDunderSlots;Python/Class structure;Invalid usages of classes with '__slots__' definitions;Python;LOCAL;0.00;0.02%;0;12
+PyUnnecessaryBackslash;Python/Code style issues;Redundant backslash;Python;LOCAL;0.00;0.02%;0;12
+PyPackages;Python/General;Suspicious relative imports;Python;LOCAL;0.00;0.02%;0;12
+PyUnnecessaryCast;Python/Type hinting;Unnecessary type cast;Python;LOCAL;0.00;0.02%;0;12
+PyPropertyAccess;Python/Properties;Incorrect access to properties;Python;LOCAL;0.00;0.02%;0;12
+PyMisplacedRegexFlag;Python/General;Regular expression flag passed to a parameter that is not a flag;Python;LOCAL;0.00;0.02%;0;12
+PyDefaultArgument;Python/General;The default argument is mutable;Python;LOCAL;0.00;0.02%;0;12
+PyNewStyleGenericSyntax;Python/Type hinting;Invalid usage of new-style type parameters and type aliases;Python;LOCAL;0.00;0.01%;0;12
+PyStubPackagesAdvertiser;Python/Type hinting;Stub packages advertiser;Python;LOCAL;0.00;0.01%;1;12
+PyInvalidCast;Python/Type hinting;Type cast between unrelated types;Python;LOCAL;0.00;0.01%;0;12
+PyFromFutureImport;Python/General;Improper position of from '__future__' import;Python;LOCAL;0.00;0.01%;0;12
+PyMethodOverriding;Python/Inheritance;Incompatible signatures of overridden methods;Python;LOCAL;0.00;0.01%;0;12
+PyIncorrectDocstring;Python/Docstrings;Incorrect docstring;Python;LOCAL;0.00;0.01%;0;12
+PyStubPackagesCompatibility;Python/Type hinting;Incompatible stub packages;Python;LOCAL;0.00;0.01%;0;12
+PyShadowingNames;Python/General;Shadowing names from outer scopes;Python;LOCAL;0.00;0.01%;0;12
+PyDocstringTypes;Python/Docstrings;Type in docstring does not match inferred type;Python;LOCAL;0.00;0.01%;0;12
+PyOverloads;Python/Type hinting;Invalid declaration of overloads;Python;LOCAL;0.00;0.01%;0;12
+PyMockPatchTarget;Python/Test frameworks;Invalid patch() target;Python;LOCAL;0.00;0.01%;0;12
+PyExceptionInherit;Python/Exceptions;Exceptions do not inherit from standard 'Exception' class;Python;LOCAL;0.00;0.01%;0;12
+PyInitNewSignature;Python/Inheritance;Incompatible signatures of '__new__' and '__init__';Python;LOCAL;0.00;0.01%;0;12
+PyPattern;Python/General;Invalid pattern in pattern matching;Python;LOCAL;0.00;0.01%;0;12
+PyRedundantParentheses;Python/Code style issues;Redundant parentheses;Python;LOCAL;0.00;0.00%;0;12
+PyDictCreation;Python/Code style issues;Dictionary initialization can be replaced with a literal;Python;LOCAL;0.00;0.00%;0;12
+PyOldStyleClasses;Python/Python 2;Old-style class contains new-style class features;Python;LOCAL;0.00;0.00%;0;12
+PySingleQuotedDocstring;Python/Docstrings;Single quoted docstring;Python;LOCAL;0.00;0.00%;0;12
+PyTrailingSemicolon;Python/Code style issues;Redundant semicolon;Python;LOCAL;0.00;0.00%;0;12
+PyAttributeOutsideInit;Python/Class structure;An instance attribute is defined outside '__init__';Python;LOCAL;0.00;0.00%;0;12
+PyChainedComparisons;Python/Code style issues;Too complex chained comparisons;Python;LOCAL;0.00;0.00%;0;12
+PyMockPatchArgumentCount;Python/Test frameworks;Incorrect number of parameters for @patch decorated function;Python;LOCAL;0.00;0.00%;0;12
+PyMethodParameters;Python/Class structure;Improper first parameter of a method;Python;LOCAL;0.00;0.00%;0;12
+PySuperArguments;Python/Inheritance;Wrong arguments to 'super' call;Python;LOCAL;0.00;0.00%;0;12
+PyReturnFromInit;Python/Class structure;__init__ method that returns a value;Python;LOCAL;0.00;0.00%;0;12
+PyUnknownIgnoreCode;Python/Type hinting;Unknown inspection code in an 'ignore' comment;Python;LOCAL;0.00;0.00%;0;12
+PyTestParametrized;Python/Test frameworks;Incorrect arguments in @pytest.mark.parametrize;Python;LOCAL;0.00;0.00%;0;12
+PyDataclass;Python/Data classes;Invalid dataclass_transform definition and usages;Python;LOCAL;0.00;0.00%;0;36
+PyShadowedTypeParameterDefault;Python/Type hinting;Unused type parameter default;Python;LOCAL;0.00;0.00%;0;12
+PyDictDuplicateKeys;Python/General;Dictionary contains duplicate keys;Python;LOCAL;0.00;0.00%;0;12
+PyNamedTuple;Python/Type hinting;Invalid definition of a named tuple using 'typing.NamedTuple';Python;LOCAL;0.00;0.00%;0;12
+PyListCreation;Python/Code style issues;List initialization can be replaced with a literal;Python;LOCAL;0.00;0.00%;0;12
+PyClassHasNoInit;Python/Python 2;Class has no '__init__' method;Python;LOCAL;0.00;0.00%;0;12
+PyPropertyDefinition;Python/Properties;Incorrect property definition;Python;LOCAL;0.00;0.00%;0;12
+PyMissingConstructor;Python/Inheritance;Missing call to '__init__' of the super class;Python;LOCAL;0.00;0.00%;0;12
+PyBroadException;Python/Exceptions;Overly broad 'except' clause;Python;LOCAL;0.00;0.00%;0;12
+PyEnum;Python/Class structure;Invalid enum definition and usages;Python;LOCAL;0.00;0.00%;0;12
+PyDisjointBase;Python/Type hinting;Inheritance from classes with disjoint bases;Python;LOCAL;0.00;0.00%;0;12
+PyExceptClausesOrder;Python/Exceptions;Wrong order of 'except' clauses;Python;LOCAL;0.00;0.00%;0;12
+PyTypeAliasRedeclaration;Python/Type hinting;Redeclared type alias;Python;LOCAL;0.00;0.00%;0;12
+PyNestedDecorators;Python/General;Problematic nesting of decorators;Python;LOCAL;0.00;0.00%;0;12
+PyGlobalUndefined;Python/General;Global variable is not defined at the module level;Python;LOCAL;0.00;0.00%;0;12

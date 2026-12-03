@@ -222,8 +222,8 @@ def build_brief(pools, best_of=5, p_win=0.5, threats=None, used=None,
             return True
         if d["value"] >= 8:
             return True
-        pg, gg = d["planned_game"], d["greedy_game"]
-        if pg is not None and gg is not None and abs(pg - gg) >= 2 and d["value"] >= 7:
+        planned_g, greedy_g = d["planned_game"], d["greedy_game"]
+        if planned_g is not None and greedy_g is not None and abs(planned_g - greedy_g) >= 2 and d["value"] >= 7:
             return True
         return False
 

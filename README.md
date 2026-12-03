@@ -183,12 +183,17 @@ random series in `tests/test_web_parity.py`, and on the real Cloud9 estimate in 
    general list, payoff vs. the generic plan), and in the Web UI (Opponent selector with baked per-team
    threat tables for Cloud9's LCS opponents, payoff panel, parity-tested against Python).
 
-## JetBrains tools
+## Built with JetBrains
 
-A JetBrains IDE (PyCharm) and Junie workflow will be added as submission evidence once the All
-Products Pack trial code arrives (expected within five business days of the 2026-11-27 registration).
-`.idea` and `.junie` folders will be committed then. Until then the project is developed as a
-plain Python package plus a static `web/` page.
+- **JetBrains Qodana** (CLI 2026.3.2, linter `qodana-python-community`, build QDPYC-263.8792, the
+  PyCharm 2026.3 inspection engine) inspected the whole repository in native mode. The first run
+  found **18 problems** (4 high, 14 moderate). The real ones were 3 unreachable-code blocks, 7 shadowed
+  names and 3 redundant parentheses. **13 were fixed**, and a re-run shows **5 remaining**: math-style
+  matrix names, an intentionally unused baseline parameter and a `scipy-stubs` suggestion, each kept
+  with a stated reason. All 38 tests pass after the fixes. Reports (SARIF) and a summary are in
+  [`docs/jetbrains/`](docs/jetbrains/). `qodana.yaml` makes the run reproducible.
+- **PyCharm / Junie (AI workflow):** evidence still to be added. It will be committed (`.idea`, `.junie`)
+  once the JetBrains All Products Pack trial for the hackathon is active.
 
 ## License
 

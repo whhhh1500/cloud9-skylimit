@@ -288,6 +288,6 @@ def _rows_to_games(rows: list[dict]) -> list[dict]:
         games.append(game)
     # stable: date then game id then series game number
     def sort_key(g):
-        return (g.get("date") or "", g.get("game_no") or "", g.get("id") or "")
+        return g.get("date") or "", g.get("game_no") or "", g.get("id") or ""
     games.sort(key=sort_key)
     return games
