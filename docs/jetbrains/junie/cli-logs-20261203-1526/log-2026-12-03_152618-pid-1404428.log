@@ -1,0 +1,9 @@
+2026-12-03 15:26:18.709 [main] INFO  c.i.m.l.matterhorn.configuration.Env - Environment: com.intellij.ml.llm.matterhorn.configuration.env.JunieCliRelease
+2026-12-03 15:26:18.736 [main] INFO  JunieRunner - 
+
+
+
+
+================================================================================
+Started Junie 26.9.7 (3110.7) with args: --help
+2026-12-03 15:26:18.736 [main] INFO  JunieRunner - user.dir: /workspace/earn/cloud9-skylimit
